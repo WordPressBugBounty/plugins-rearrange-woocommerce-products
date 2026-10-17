@@ -7,7 +7,7 @@ Tested up to: 7.1
 Requires PHP: 7.4.0
 License: GPL-3.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
-Stable Tag: 6.0.4
+Stable Tag: 6.0.5
 
 Boost WooCommerce sales with the Rearrange Products for WooCommerce plugin. Easily reorder products with a simple drag-and-drop tool!
 
@@ -201,6 +201,9 @@ Go to <strong>Admin → Rearrange Products → Troubleshooting</strong> and open
 8. Import / Export — Transfer product arrangements between sites (Pro)
 
 == ChangeLog ==
+
+= Version 6.0.5 =
+* Updated Freemius SDK to the latest version
 
 = Version 6.0.4 =
 * Fixed: WPML sync of product sort order to translated products was lost during the 6.0.0 merge. Saving a global or category order in the default language now updates the translations again, as it did in 5.0.11
