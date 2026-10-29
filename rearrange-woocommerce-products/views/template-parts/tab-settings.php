@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 			<!-- Product Display Loop Settings -->
 			<h3>
-				<span class="dashicons dashicons-update"></span>
+				<?php \ReWooProducts\Helpers::the_icon( 'sync' ); ?>
 				<?php esc_html_e( 'Product Display Loop', 'rearrange-woocommerce-products' ); ?>
 			</h3>
 			<p><?php esc_html_e( 'Choose which product loops will be affected by the custom sort order.', 'rearrange-woocommerce-products' ); ?></p>
@@ -64,35 +64,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 					<p class="rwpp-mt-12">
 						<code>[product_category category="my-category-slug"]</code>
 					</p>
+					<p class="rwpp-mt-12">
+						<small class="rwpp-text-muted-gray"><?php esc_html_e( 'Main Loop Only works for most stores. All Loops also sorts shortcodes, widgets and custom product queries, which can slow down sites that use a lot of them.', 'rearrange-woocommerce-products' ); ?></small>
+					</p>
+				</fieldset>
+			</div>
+
+			<hr style="margin: 30px 0;">
+
+			<!-- Stock-Aware Auto Push -->
+			<h3>
+				<?php \ReWooProducts\Helpers::the_icon( 'inventory_2' ); ?>
+				<?php esc_html_e( 'Stock-Aware Auto Push', 'rearrange-woocommerce-products' ); ?>
+			</h3>
+			<p><?php esc_html_e( 'Show out-of-stock products after in-stock ones on your store. Your saved order doesn\'t change, and a restocked product goes back to its place.', 'rearrange-woocommerce-products' ); ?></p>
+
+			<?php if ( \ReWooProducts\StockPush::woocommerce_hides_out_of_stock() ) : ?>
+				<div class="rwpp-notice-info">
+					<p><?php esc_html_e( 'WooCommerce is set to hide out-of-stock products, so only backorders can move down.', 'rearrange-woocommerce-products' ); ?></p>
+				</div>
+			<?php endif; ?>
+
+			<div class="rwpp-form-field rwpp-stock-push-settings">
+				<fieldset>
+					<p>
+						<label>
+							<input
+								name="<?php echo esc_attr( \ReWooProducts\StockPush::OPTION ); ?>"
+								id="rwpp-stock-push"
+								type="checkbox"
+								value="1"
+								<?php checked( \ReWooProducts\StockPush::global_on() ); ?>
+							/>
+							<?php esc_html_e( 'Show out-of-stock products last', 'rearrange-woocommerce-products' ); ?>
+						</label>
+					</p>
+					<?php // Muted, not disabled: a category set to "Show last" still reads it, and a disabled box wouldn't be saved. ?>
+					<p class="rwpp-mt-12 rwpp-stock-push-backorders-row<?php echo \ReWooProducts\StockPush::global_on() ? '' : ' is-muted'; ?>">
+						<label>
+							<input
+								name="<?php echo esc_attr( \ReWooProducts\StockPush::BACKORDERS_OPTION ); ?>"
+								id="rwpp-stock-push-backorders"
+								type="checkbox"
+								value="1"
+								<?php checked( \ReWooProducts\StockPush::backorders_on() ); ?>
+							/>
+							<?php esc_html_e( 'Also show backorders last', 'rearrange-woocommerce-products' ); ?>
+						</label>
+						<small class="rwpp-text-muted-gray rwpp-ml-24"><?php esc_html_e( 'Products on backorder move down with out-of-stock ones. Applies when out-of-stock products are shown last, here or in a category.', 'rearrange-woocommerce-products' ); ?></small>
+					</p>
+					<p class="rwpp-mt-12">
+						<small class="rwpp-text-muted-gray"><?php esc_html_e( 'Each category can follow this setting or override it on the Sort by Categories page. If your site uses page caching, shop pages can show the old order until the cache clears.', 'rearrange-woocommerce-products' ); ?></small>
+					</p>
 				</fieldset>
 			</div>
 
 			<div class="submit-btn-wrapper">
 				<?php submit_button( __( 'Save Settings', 'rearrange-woocommerce-products' ), 'primary', 'submit', false ); ?>
-			</div>
-
-			<!-- Information Section -->
-			<hr style="margin: 30px 0;">
-
-			<h3>
-				<span class="dashicons dashicons-info"></span>
-				<?php esc_html_e( 'About These Settings', 'rearrange-woocommerce-products' ); ?>
-			</h3>
-
-			<h4><?php esc_html_e( 'Main Loop Only (Recommended)', 'rearrange-woocommerce-products' ); ?></h4>
-			<p><?php esc_html_e( 'Select this if you only want the custom sort order to apply to the main shop page and category pages. This is the recommended setting for most stores.', 'rearrange-woocommerce-products' ); ?></p>
-
-			<h4><?php esc_html_e( 'All Loops', 'rearrange-woocommerce-products' ); ?></h4>
-			<p><?php esc_html_e( 'Select this if you want the custom sort order to apply everywhere on your site, including:', 'rearrange-woocommerce-products' ); ?></p>
-			<ul>
-				<li><?php esc_html_e( 'Shop page', 'rearrange-woocommerce-products' ); ?></li>
-				<li><?php esc_html_e( 'Category pages', 'rearrange-woocommerce-products' ); ?></li>
-				<li><?php esc_html_e( 'WooCommerce shortcodes', 'rearrange-woocommerce-products' ); ?></li>
-				<li><?php esc_html_e( 'Widgets', 'rearrange-woocommerce-products' ); ?></li>
-			</ul>
-
-			<div class="rwpp-notice-info">
-				<p><strong><?php esc_html_e( 'Note:', 'rearrange-woocommerce-products' ); ?></strong> <?php esc_html_e( 'Using "All Loops" may impact performance on sites with custom product queries or many shortcodes.', 'rearrange-woocommerce-products' ); ?></p>
 			</div>
 		</form>
 </div>

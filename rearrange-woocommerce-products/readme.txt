@@ -7,7 +7,7 @@ Tested up to: 7.1
 Requires PHP: 7.4.0
 License: GPL-3.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
-Stable Tag: 6.0.5
+Stable tag: 6.1.0
 
 Boost WooCommerce sales with the Rearrange Products for WooCommerce plugin. Easily reorder products with a simple drag-and-drop tool!
 
@@ -26,6 +26,7 @@ With an easy-to-use <strong>drag-and-drop</strong> interface, you can:
 * Set custom product order for specific categories and sub-categories.
 * Select multiple products at once and move them together.
 * Manage product display without touching any code.
+* Show out-of-stock products last without changing your saved order.
 
 == Why Choose Rearrange Products for WooCommerce? ==
 
@@ -44,6 +45,9 @@ Sort all your products at once by best-selling, ratings, price, stock status, an
 <strong>5. 💾 Never Lose Your Work ([Pro](https://www.rearrangeproducts.com/))</strong>
 Save your product arrangements as reusable presets. Switch between different layouts instantly — perfect for seasonal promotions and A/B testing.
 
+<strong>6. 📅 Schedule Your Sale Orders ([Pro](https://www.rearrangeproducts.com/))</strong>
+Pick a saved preset, set a start and an end date, and your store shows that order only while the sale runs. Your regular order comes back on its own when the schedule ends.
+
 == Free Features ==
 
 * Fully compatible with WooCommerce.
@@ -53,6 +57,8 @@ Save your product arrangements as reusable presets. Switch between different lay
 * Works with WooCommerce shortcodes.
 * Lightweight plugin with fast performance.
 * No coding knowledge required.
+* Stock-Aware Auto Push: show out-of-stock products after in-stock ones, with an override per category.
+* List and grid view while sorting.
 
 == Pro Features ==
 
@@ -87,6 +93,17 @@ Move your product arrangements between sites or share them with your team:
 * Migrate your product order when moving to a new domain or staging environment.
 * Detailed import reports showing matched, skipped, and total products.
 * Supports files up to 10MB for large catalogs.
+
+<strong>📅 Scheduled Sorting: Run a Preset for a Set Period</strong>
+Pick a saved preset, choose a start and an end date, and the plugin applies that order to your store only during that window:
+
+* Schedule any global or category-specific preset from the Schedules tab.
+* Times are entered and shown in your store's timezone.
+* Choose what happens at the end: go back to your regular order, or keep the scheduled order as the new regular order.
+* Your regular order is not changed while a schedule runs, so there is nothing to undo afterwards.
+* A warning on the rearrange screen tells you when a schedule is live.
+* Overlapping schedules for the same scope are blocked.
+* Good for sales, holidays and launches.
 
 <strong>🚀 [Get Rearrange Products for WooCommerce Pro](https://www.rearrangeproducts.com/)</strong>
 
@@ -129,17 +146,22 @@ To enable this:
 1. Go to <strong>Admin → Rearrange Products → Settings</strong>
 2. Enable <strong>”All Loops (including shortcodes)”</strong>
 
+= Can out-of-stock products be shown last? =
+
+Yes. Go to <strong>Admin → Rearrange Products → Settings</strong> and turn on <strong>"Show out-of-stock products last"</strong> under Stock-Aware Auto Push. Out-of-stock products then appear after in-stock ones on the shop page, category pages and shortcodes. Your saved order isn't changed, so a product goes back to its place as soon as it's restocked. You can push backorder products too, and each category can follow the global setting or override it from the Sort by Categories page. If a shopper picks a sort such as price or popularity from the WooCommerce dropdown, that sort is used as is.
+
 = What does the Pro version include? =
 
-The [Pro version](https://www.rearrangeproducts.com/) adds three powerful features:
+The [Pro version](https://www.rearrangeproducts.com/) adds four features:
 
 1. <strong>Smart Sort</strong> — Sort all your products in bulk by best-selling, ratings, price, stock status, sale status, and more with a single click.
 2. <strong>Sort Presets</strong> — Save your product arrangements and switch between them instantly. Great for seasonal promotions and A/B testing.
 3. <strong>Import / Export</strong> — Export your product arrangements as JSON files and import them on another site. Products are matched by SKU for cross-site compatibility.
+4. <strong>Scheduled Sorting</strong>: Apply a saved preset between a start and an end date, then return to your regular order or keep the new one.
 
 = Can I try the free version first? =
 
-Absolutely! The free version includes drag-and-drop sorting for all products and categories. You can [upgrade to Pro](https://www.rearrangeproducts.com/) at any time to unlock Smart Sort, Presets, and Import/Export.
+Absolutely! The free version includes drag-and-drop sorting for all products and categories. You can [upgrade to Pro](https://www.rearrangeproducts.com/) at any time to unlock Smart Sort, Presets, Import/Export and Scheduled Sorting.
 
 = Will I lose my product order if I downgrade from Pro to Free? =
 
@@ -148,6 +170,19 @@ No. Your manually arranged product order (global and category-specific) is prese
 = Can I use Import/Export to migrate product order to a new site? =
 
 Yes. The [Import/Export feature (Pro)](https://www.rearrangeproducts.com/) exports your product arrangements as a JSON file. When importing on a different site, products are matched by SKU, so your arrangements transfer even if product IDs differ between sites.
+
+= Does scheduled sorting work with blocks and page caches? =
+
+Scheduled sorting (Pro) applies on the shop page, category pages, and the shortcode and page builder loops this plugin already controls. A schedule for all products also applies to category pages, unless that category has its own schedule. It does not change the stored product order, so a few places that read the stored order directly keep your regular order while a schedule is live:
+
+1. WooCommerce blocks such as Product Collection.
+2. The plain `[products]` shortcode used without a category.
+3. Widgets.
+4. The REST API and Store API.
+
+Full page caches can keep serving the old order after a schedule starts or ends. Purge the cache at those times. Cache plugins and custom code can hook into `rwpp_schedule_started` and `rwpp_schedule_ended`, which fire when a schedule starts and ends. These are best effort, so a cache may still need a manual purge.
+
+Schedules do not depend on scheduled tasks to switch the order. The switch is based on the current time, so it happens on time even on a quiet site. The start and end tasks run through WooCommerce's scheduled actions (visible under WooCommerce > Status > Scheduled Actions). These tasks fire the start and end hooks and run the "keep" end action. They need site traffic or a server cron to run, so on a low-traffic site they can run a little late. Shortcode results switch on time on their own, since their cache key changes with the schedule.
 
 == Troubleshooting ==
 
@@ -186,7 +221,7 @@ Go to <strong>Admin → Rearrange Products → Troubleshooting</strong> and open
 
 == Plugin Demo ==
 
-[youtube https://www.youtube.com/watch?v=ZZS-jXK_GJE]
+[youtube https://www.youtube.com/watch?v=pIIbsyxnaP8]
 
 
 == Screenshots ==
@@ -195,12 +230,35 @@ Go to <strong>Admin → Rearrange Products → Troubleshooting</strong> and open
 2. Ability to select multiple products and sort
 3. Products sorted by Categories for reordering
 4. Shortcut link under Categories section to sort by categories
-5. Settings to Apply sorting on Main loop or All loops
+5. Settings to apply sorting on the Main loop or All loops, and to show out-of-stock products last
 6. Smart Sort — Automatically sort products by various criteria (Pro)
 7. Sort Presets — Save and manage product arrangements (Pro)
 8. Import / Export — Transfer product arrangements between sites (Pro)
+9. Scheduled Sorting: run a preset between a start and an end date (Pro)
 
 == ChangeLog ==
+
+= Version 6.1.0 =
+
+**New Features**
+* Added: Stock-Aware Auto Push. A new setting shows out-of-stock products after in-stock ones on the shop, category pages and shortcodes, without changing your saved order. Backorders can be pushed too, and each category can follow the global setting or override it
+* Added: List and grid view switch on the Sort by Products and Sort by Categories pages, with grid view as the default
+* Added: Scheduled Sorting (Pro). Apply a saved preset between a start and an end date, then go back to your regular order or keep the new one
+* Added: Previews of the Pro features on the free plugin screens, with animated demos, and agency licenses on the upgrade pages
+
+**Enhancements**
+* Improved: Admin colours and button shapes now match the WordPress 7.x admin, including the nav tabs
+* Improved: Material Symbols icons replace dashicons, and the page header and admin menu use the new logo
+* Improved: The Freemius Account page, pricing page and trial notice are styled to match the plugin
+* Improved: Page navigation buttons now sit in the sticky footer bar
+
+**Bug Fixes**
+* Fixed: Double scrollbar on the rearrange screen that broke drag and drop
+* Fixed: The WordPress admin footer is now hidden only on the plugin's own pages
+* Fixed: PHP 8.5 deprecation notice in the Import file type check
+
+**Compatibility**
+* Tested with WordPress 7.1 and WooCommerce 11.2.1
 
 = Version 6.0.5 =
 * Updated Freemius SDK to the latest version

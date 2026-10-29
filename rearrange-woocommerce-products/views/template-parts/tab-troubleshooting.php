@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- Issue 1: Shop page sorting not working -->
 	<details class="rwpp-accordion" open>
 		<summary>
-			<span class="dashicons dashicons-admin-tools"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'build' ); ?>
 			<?php esc_html_e( 'Products Aren\'t Showing in the Order I Arranged Them', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- Issue 2: Large product list not saving -->
 	<details class="rwpp-accordion">
 		<summary>
-			<span class="dashicons dashicons-chart-bar"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'bar_chart' ); ?>
 			<?php esc_html_e( 'Can\'t Save Changes with Many Products', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
@@ -56,7 +56,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- Issue 3: Page Builder Compatibility -->
 	<details class="rwpp-accordion">
 		<summary>
-			<span class="dashicons dashicons-layout"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'dashboard' ); ?>
 			<?php esc_html_e( 'Using a Page Builder Plugin for Product Display', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
@@ -73,7 +73,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- Issue 4: Re-run Database Migration -->
 	<details class="rwpp-accordion">
 		<summary>
-			<span class="dashicons dashicons-update"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'sync' ); ?>
 			<?php esc_html_e( 'Re-run Database Migration', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
@@ -94,7 +94,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- Issue 5: Resync WPML translations -->
 	<details class="rwpp-accordion">
 		<summary>
-			<span class="dashicons dashicons-translation"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'translate' ); ?>
 			<?php esc_html_e( 'Resync Sort Order to WPML Translations', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
@@ -114,14 +114,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- System Status / Diagnostic Info -->
 	<details class="rwpp-accordion">
 		<summary>
-			<span class="dashicons dashicons-info-outline"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'info' ); ?>
 			<?php esc_html_e( 'System Status / Diagnostic Info', 'rearrange-woocommerce-products' ); ?>
 		</summary>
 		<div class="rwpp-accordion-content">
 			<p><?php esc_html_e( 'Copy and paste this information into your support request to help us diagnose issues faster.', 'rearrange-woocommerce-products' ); ?></p>
 			<p>
 				<button type="button" class="button button-secondary" id="rwpp-copy-system-status">
-					<span class="dashicons dashicons-clipboard" style="vertical-align: middle; margin-right: 4px;"></span>
+					<?php \ReWooProducts\Helpers::the_icon( 'content_paste' ); ?>
 					<?php esc_html_e( 'Copy to Clipboard', 'rearrange-woocommerce-products' ); ?>
 				</button>
 				<span id="rwpp-copy-status-msg" style="margin-left: 8px; color: #1c9648; font-weight: 600; display: none;"><?php esc_html_e( 'Copied!', 'rearrange-woocommerce-products' ); ?></span>

@@ -11,14 +11,14 @@ class ComposerStaticInit59d63db91915c7a0853fb95d75a4f986
     );
 
     public static $prefixLengthsPsr4 = array (
-        'R' => 
+        'R' =>
         array (
             'ReWooProducts\\' => 14,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'ReWooProducts\\' => 
+        'ReWooProducts\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
         ),
@@ -30,7 +30,13 @@ class ComposerStaticInit59d63db91915c7a0853fb95d75a4f986
         'ReWooProducts\\Helpers' => __DIR__ . '/../..' . '/includes/Helpers.php',
         'ReWooProducts\\ImportExport' => __DIR__ . '/../..' . '/includes/ImportExport__premium_only.php',
         'ReWooProducts\\Plugin' => __DIR__ . '/../..' . '/includes/Plugin.php',
+        'ReWooProducts\\ScheduleRules' => __DIR__ . '/../..' . '/includes/ScheduleRules__premium_only.php',
         'ReWooProducts\\SortPresets' => __DIR__ . '/../..' . '/includes/SortPresets__premium_only.php',
+        'ReWooProducts\\SortSchedules' => __DIR__ . '/../..' . '/includes/SortSchedules__premium_only.php',
+        'ReWooProducts\\StockPush' => __DIR__ . '/../..' . '/includes/StockPush.php',
+        'ReWooProducts\\StockPushRules' => __DIR__ . '/../..' . '/includes/StockPushRules.php',
+        'ReWooProducts\\Upsell' => __DIR__ . '/../..' . '/includes/Upsell.php',
+        'ReWooProducts\\UpsellRules' => __DIR__ . '/../..' . '/includes/UpsellRules.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

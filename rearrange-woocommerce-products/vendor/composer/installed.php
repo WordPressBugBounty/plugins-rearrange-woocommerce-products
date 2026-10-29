@@ -3,7 +3,7 @@
         'name' => 'aslamdoctor/rearrange-woocommerce-products',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'fb481297f30b24f567584435689626d1b9ff884f',
+        'reference' => 'd03978c3192da5ef431be2bc6f79464355da3876',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'aslamdoctor/rearrange-woocommerce-products' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'fb481297f30b24f567584435689626d1b9ff884f',
+            'reference' => 'd03978c3192da5ef431be2bc6f79464355da3876',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

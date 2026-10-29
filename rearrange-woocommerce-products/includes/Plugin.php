@@ -49,6 +49,13 @@ class Plugin {
     private $current_preset_orders = [];
 
     /**
+     * Stock statuses pushed to the end of the current sorted query (Stock-Aware Auto Push).
+     *
+     * @var string[]
+     */
+    private $current_stock_statuses = [];
+
+    /**
      * Setup plugin on initializing class object
      */
     public function __construct() {
@@ -77,6 +84,11 @@ class Plugin {
         add_action( 'wp_ajax_load_more_products', [$this, 'load_more_products_handler'] );
         add_action( 'wp_ajax_rwpp_run_remigration', [$this, 'run_remigration_handler'] );
         add_action( 'wp_ajax_rwpp_wpml_resync', [$this, 'wpml_resync_handler'] );
+        add_action( 'wp_ajax_rwpp_save_products_view', [$this, 'save_products_view_handler'] );
+        // Pro previews for free users (free code, not premium only).
+        Upsell::register_hooks();
+        // Stock-Aware Auto Push settings and the per-category override.
+        StockPush::register_hooks();
         // WPML: one-time resync of translated product order after upgrading from a version without sync.
         // Runs on init (not plugins_loaded) so WPML has registered its filters.
         add_action( 'init', [$this, 'maybe_schedule_wpml_resync'], 30 );
@@ -111,6 +123,32 @@ class Plugin {
         if ( method_exists( $this, 'save_current_as_preset_handler__premium_only' ) ) {
             add_action( 'wp_ajax_rwpp_save_current_as_preset', [$this, 'save_current_as_preset_handler__premium_only'] );
         }
+        // Schedules AJAX handlers (Premium).
+        if ( method_exists( $this, 'save_schedule_handler__premium_only' ) ) {
+            add_action( 'wp_ajax_rwpp_save_schedule', [$this, 'save_schedule_handler__premium_only'] );
+        }
+        if ( method_exists( $this, 'end_schedule_handler__premium_only' ) ) {
+            add_action( 'wp_ajax_rwpp_end_schedule', [$this, 'end_schedule_handler__premium_only'] );
+        }
+        if ( method_exists( $this, 'delete_schedule_handler__premium_only' ) ) {
+            add_action( 'wp_ajax_rwpp_delete_schedule', [$this, 'delete_schedule_handler__premium_only'] );
+        }
+        if ( method_exists( $this, 'dismiss_schedule_notice_handler__premium_only' ) ) {
+            add_action( 'wp_ajax_rwpp_dismiss_schedule_notice', [$this, 'dismiss_schedule_notice_handler__premium_only'] );
+        }
+        if ( method_exists( $this, 'schedule_admin_notices__premium_only' ) ) {
+            add_action( 'admin_notices', [$this, 'schedule_admin_notices__premium_only'] );
+        }
+        // Scheduled sorting (Premium): keep-commit and cron events.
+        if ( method_exists( $this, 'maybe_commit_schedules__premium_only' ) ) {
+            add_action( 'init', [$this, 'maybe_commit_schedules__premium_only'], 40 );
+        }
+        if ( method_exists( $this, 'handle_schedule_start__premium_only' ) ) {
+            add_action( 'rwpp_schedule_start', [$this, 'handle_schedule_start__premium_only'] );
+        }
+        if ( method_exists( $this, 'handle_schedule_end__premium_only' ) ) {
+            add_action( 'rwpp_schedule_end', [$this, 'handle_schedule_end__premium_only'] );
+        }
         // Import/Export AJAX handlers (Premium).
         if ( method_exists( $this, 'export_data_handler__premium_only' ) ) {
             add_action( 'wp_ajax_rwpp_export_data', [$this, 'export_data_handler__premium_only'] );
@@ -144,7 +182,7 @@ class Plugin {
                 6
             );
             add_filter( 'plugin_action_links_' . plugin_basename( RWPP_BASENAME ), [$this, 'add_settings_link_under_plugins_page'] );
-            add_action( 'admin_head', [$this, 'remove_admin_footer'] );
+            add_action( 'admin_head', [$this, 'print_pro_badge_styles'] );
         }
         // Frontend hooks (product sorting).
         add_action( 'pre_get_posts', [$this, 'sort_products_by_category'], 999 );
@@ -315,7 +353,7 @@ class Plugin {
         }
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.MissingUnslash -- Admin page routing, no data modification.
         $pagenow = sanitize_text_field( $_REQUEST['page'] );
-        if ( 'rwpp-page' !== $pagenow && 'rwpp-sortby-categories-page' !== $pagenow && 'rwpp-smart-sort-page' !== $pagenow && 'rwpp-sort-presets-page' !== $pagenow && 'rwpp-import-export-page' !== $pagenow && 'rwpp-settings-page' !== $pagenow && 'rwpp-troubleshooting-page' !== $pagenow ) {
+        if ( 'rwpp-page' !== $pagenow && 'rwpp-sortby-categories-page' !== $pagenow && 'rwpp-smart-sort-page' !== $pagenow && 'rwpp-sort-presets-page' !== $pagenow && 'rwpp-schedules-page' !== $pagenow && 'rwpp-import-export-page' !== $pagenow && 'rwpp-settings-page' !== $pagenow && 'rwpp-troubleshooting-page' !== $pagenow ) {
             return;
         }
         // Load asset file for dependencies and version.
@@ -337,9 +375,17 @@ class Plugin {
             true
         );
         wp_localize_script( 'rwpp_js', 'rwpp_ajax_var', [
-            'url'   => admin_url( 'admin-ajax.php' ),
-            'nonce' => wp_create_nonce( 'rwpp-ajax-nonce' ),
-            'debug' => defined( 'WP_DEBUG' ) && WP_DEBUG,
+            'url'    => admin_url( 'admin-ajax.php' ),
+            'nonce'  => wp_create_nonce( 'rwpp-ajax-nonce' ),
+            'debug'  => defined( 'WP_DEBUG' ) && WP_DEBUG,
+            'icons'  => [
+                'visibility' => Helpers::get_icon( 'visibility' ),
+                'download'   => Helpers::get_icon( 'download' ),
+                'upload'     => Helpers::get_icon( 'upload' ),
+            ],
+            'upsell' => [
+                'enabled' => Upsell::hint_enabled_for_current_user(),
+            ],
         ] );
         wp_enqueue_script( 'rwpp_js' );
     }
@@ -412,6 +458,25 @@ class Plugin {
     }
 
     /**
+     * Admin menu icon as an SVG data URI.
+     *
+     * WordPress repaints data URI SVGs in the menu's icon colour, so the icon
+     * follows the admin colour scheme like core menu icons. The source is a
+     * one-colour version of assets/logo.svg.
+     *
+     * @return string
+     */
+    private function get_menu_icon() {
+        $svg = file_get_contents( RWPP_LOCATION . '/assets/icon-menu.svg' );
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
+        if ( false === $svg ) {
+            return 'dashicons-sort';
+        }
+        return 'data:image/svg+xml;base64,' . base64_encode( $svg );
+        // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Required format for an SVG menu icon.
+    }
+
+    /**
      * Add page to admin menu
      *
      * @param string $role Current User role.
@@ -423,7 +488,7 @@ class Plugin {
             $role,
             'rwpp-page',
             [$this, 'add_pages_callback'],
-            RWPP_LOCATION_URL . '/assets/icon-menu.png',
+            $this->get_menu_icon(),
             '55.5'
         );
         add_submenu_page(
@@ -442,6 +507,16 @@ class Plugin {
             __( 'Presets', 'rearrange-woocommerce-products' ) . $presets_badge,
             $role,
             'rwpp-sort-presets-page',
+            [$this, 'add_pages_callback']
+        );
+        // Pro Feature: Schedules.
+        $schedules_badge = ( !$this->has_pro_license() ? ' <span class="rwpp-pro-badge">PRO</span>' : '' );
+        add_submenu_page(
+            'rwpp-page',
+            __( 'Schedules', 'rearrange-woocommerce-products' ),
+            __( 'Schedules', 'rearrange-woocommerce-products' ) . $schedules_badge,
+            $role,
+            'rwpp-schedules-page',
             [$this, 'add_pages_callback']
         );
         // Pro Feature: Smart Sort.
@@ -818,6 +893,7 @@ class Plugin {
                 if ( $term_id ) {
                     // Store for use in filter callbacks.
                     $this->current_category_id = $term_id;
+                    $this->current_stock_statuses = StockPush::statuses_for( $term_id );
                     // Add filters for table join and ordering.
                     add_filter(
                         'posts_join',
@@ -825,12 +901,30 @@ class Plugin {
                         100,
                         2
                     );
-                    add_filter(
-                        'posts_orderby',
-                        [$this, 'orderby_product_order'],
-                        100,
-                        2
-                    );
+                    $overlay = ( method_exists( $this, 'get_schedule_overlay__premium_only' ) ? $this->get_schedule_overlay__premium_only( $term_id ) : null );
+                    if ( $overlay ) {
+                        // A live sort schedule overrides the stored order.
+                        $this->current_preset_orders = $overlay['orders'];
+                        add_filter(
+                            'posts_join',
+                            [$this, 'join_preset_order_table'],
+                            100,
+                            2
+                        );
+                        add_filter(
+                            'posts_orderby',
+                            [$this, 'orderby_schedule_order'],
+                            100,
+                            2
+                        );
+                    } else {
+                        add_filter(
+                            'posts_orderby',
+                            [$this, 'orderby_product_order'],
+                            100,
+                            2
+                        );
+                    }
                     // Hook to remove filters after query runs.
                     add_action( 'posts_selection', [$this, 'remove_shortcode_sorting_filters'] );
                     // Force orderby to prevent WooCommerce from overriding our custom sort.
@@ -840,7 +934,10 @@ class Plugin {
                     // Add a unique key to bust WooCommerce's shortcode cache.
                     // WooCommerce caches shortcode queries based on query args hash.
                     // By adding this unique key, we ensure our sorted results get their own cache entry.
-                    $query_args['rwpp_custom_sort'] = $term_id . '_' . Database::get_last_update_time( $term_id );
+                    $query_args['rwpp_custom_sort'] = $term_id . '_' . Database::get_last_update_time( $term_id ) . $this->stock_push_cache_suffix();
+                    if ( $overlay ) {
+                        $query_args['rwpp_custom_sort'] .= '_' . $overlay['cache_key'];
+                    }
                     // Ensure cleanup after shortcode renders, even on cache hit.
                     add_filter(
                         'woocommerce_shortcode_products_query_results',
@@ -859,6 +956,7 @@ class Plugin {
             if ( $term_id ) {
                 // Store for use in filter callbacks.
                 $this->current_category_id = $term_id;
+                $this->current_stock_statuses = StockPush::statuses_for( $term_id );
                 // Add filters for table join and ordering.
                 add_filter(
                     'posts_join',
@@ -866,19 +964,40 @@ class Plugin {
                     100,
                     2
                 );
-                add_filter(
-                    'posts_orderby',
-                    [$this, 'orderby_product_order'],
-                    100,
-                    2
-                );
+                $overlay = ( method_exists( $this, 'get_schedule_overlay__premium_only' ) ? $this->get_schedule_overlay__premium_only( $term_id ) : null );
+                if ( $overlay ) {
+                    // A live sort schedule overrides the stored order.
+                    $this->current_preset_orders = $overlay['orders'];
+                    add_filter(
+                        'posts_join',
+                        [$this, 'join_preset_order_table'],
+                        100,
+                        2
+                    );
+                    add_filter(
+                        'posts_orderby',
+                        [$this, 'orderby_schedule_order'],
+                        100,
+                        2
+                    );
+                } else {
+                    add_filter(
+                        'posts_orderby',
+                        [$this, 'orderby_product_order'],
+                        100,
+                        2
+                    );
+                }
                 // Hook to remove filters after query runs.
                 add_action( 'posts_selection', [$this, 'remove_shortcode_sorting_filters'] );
                 // Force orderby to prevent WooCommerce from overriding our custom sort.
                 $query_args['orderby'] = 'none';
                 $query_args['order'] = 'ASC';
                 // Add a unique key to bust WooCommerce's shortcode cache.
-                $query_args['rwpp_custom_sort'] = $term_id . '_' . Database::get_last_update_time( $term_id );
+                $query_args['rwpp_custom_sort'] = $term_id . '_' . Database::get_last_update_time( $term_id ) . $this->stock_push_cache_suffix();
+                if ( $overlay ) {
+                    $query_args['rwpp_custom_sort'] .= '_' . $overlay['cache_key'];
+                }
                 // Ensure cleanup after shortcode renders, even on cache hit.
                 add_filter(
                     'woocommerce_shortcode_products_query_results',
@@ -959,7 +1078,11 @@ class Plugin {
     public function remove_shortcode_sorting_filters() {
         remove_filter( 'posts_join', [$this, 'join_product_order_table'], 100 );
         remove_filter( 'posts_orderby', [$this, 'orderby_product_order'], 100 );
+        remove_filter( 'posts_join', [$this, 'join_preset_order_table'], 100 );
+        remove_filter( 'posts_orderby', [$this, 'orderby_schedule_order'], 100 );
         remove_action( 'posts_selection', [$this, 'remove_shortcode_sorting_filters'] );
+        $this->current_preset_orders = [];
+        $this->current_stock_statuses = [];
     }
 
     /**
@@ -975,6 +1098,7 @@ class Plugin {
         // Remove category-based sorting filters.
         remove_filter( 'posts_join', [$this, 'join_product_order_table'], 100 );
         remove_filter( 'posts_orderby', [$this, 'orderby_product_order'], 100 );
+        remove_filter( 'posts_orderby', [$this, 'orderby_schedule_order'], 100 );
         remove_action( 'posts_selection', [$this, 'remove_shortcode_sorting_filters'] );
         // Remove preset-based sorting filters.
         remove_filter( 'posts_join', [$this, 'join_preset_order_table'], 100 );
@@ -984,6 +1108,17 @@ class Plugin {
         remove_filter( 'woocommerce_shortcode_products_query_results', [$this, 'cleanup_after_shortcode_results'], 10 );
         // Clear sorting state.
         $this->current_preset_orders = [];
+        $this->current_stock_statuses = [];
+    }
+
+    /**
+     * Shortcode cache key part for Stock-Aware Auto Push, so toggling the
+     * setting doesn't serve results cached with the old order.
+     *
+     * @return string
+     */
+    private function stock_push_cache_suffix() {
+        return ( $this->current_stock_statuses ? '_stock_' . implode( '-', $this->current_stock_statuses ) : '' );
     }
 
     /**
@@ -1085,6 +1220,7 @@ class Plugin {
         if ( $apply_sorting ) {
             // Store category ID for use in filter callbacks.
             $this->current_category_id = $current_id;
+            $this->current_stock_statuses = StockPush::statuses_for( $current_id );
             // Set flag to indicate we're applying sort to main query.
             $this->rwpp_applying_main_query_sort = true;
             // Add filters for table join and ordering.
@@ -1094,12 +1230,30 @@ class Plugin {
                 100,
                 2
             );
-            add_filter(
-                'posts_orderby',
-                [$this, 'orderby_product_order'],
-                100,
-                2
-            );
+            $overlay = ( method_exists( $this, 'get_schedule_overlay__premium_only' ) ? $this->get_schedule_overlay__premium_only( $current_id ) : null );
+            if ( $overlay ) {
+                // A live sort schedule overrides the stored order.
+                $this->current_preset_orders = $overlay['orders'];
+                add_filter(
+                    'posts_join',
+                    [$this, 'join_preset_order_table'],
+                    100,
+                    2
+                );
+                add_filter(
+                    'posts_orderby',
+                    [$this, 'orderby_schedule_order'],
+                    100,
+                    2
+                );
+            } else {
+                add_filter(
+                    'posts_orderby',
+                    [$this, 'orderby_product_order'],
+                    100,
+                    2
+                );
+            }
             // Remove filters after main query posts are retrieved to prevent affecting secondary queries.
             // Uses 'the_posts' instead of 'posts_selection' to receive the $query object,
             // enabling an is_main_query() guard that prevents premature removal by secondary
@@ -1130,6 +1284,10 @@ class Plugin {
         if ( $query->is_main_query() && $this->rwpp_applying_main_query_sort ) {
             remove_filter( 'posts_join', [$this, 'join_product_order_table'], 100 );
             remove_filter( 'posts_orderby', [$this, 'orderby_product_order'], 100 );
+            remove_filter( 'posts_join', [$this, 'join_preset_order_table'], 100 );
+            remove_filter( 'posts_orderby', [$this, 'orderby_schedule_order'], 100 );
+            $this->current_preset_orders = [];
+            $this->current_stock_statuses = [];
             remove_filter( 'the_posts', [$this, 'remove_sorting_filters_main_query_only'], 10 );
             $this->rwpp_applying_main_query_sort = false;
         }
@@ -1145,16 +1303,43 @@ class Plugin {
      */
     public function join_product_order_table( $join, $query ) {
         // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-        global $wpdb;
         if ( isset( $this->current_category_id ) && $this->current_category_id >= 0 ) {
-            $table_name = Database::get_table_name();
-            $category_id = absint( $this->current_category_id );
-            $join .= " LEFT JOIN {$table_name} AS rwpp_order\n\t\t\t\t\t   ON {$wpdb->posts}.ID = rwpp_order.product_id\n\t\t\t\t\t   AND rwpp_order.category_id = {$category_id}";
-            // Fallback: also join postmeta for unmigrated category sort data.
-            if ( $category_id > 0 ) {
-                $meta_key = 'rwpp_sortorder_' . $category_id;
-                $join .= $wpdb->prepare( " LEFT JOIN {$wpdb->postmeta} AS rwpp_meta\n\t\t\t\t\t  ON {$wpdb->posts}.ID = rwpp_meta.post_id\n\t\t\t\t\t  AND rwpp_meta.meta_key = %s", $meta_key );
-            }
+            $join .= self::regular_order_join_sql( $this->current_category_id );
+        }
+        if ( $this->current_stock_statuses ) {
+            $join .= StockPush::join_sql();
+        }
+        return $join;
+    }
+
+    /**
+     * Prefix an ORDER BY clause with the Stock-Aware Auto Push term, when it applies.
+     *
+     * Kept out of regular_order_sql(), which schedules also use to write orders.
+     *
+     * @param string $orderby ORDER BY clause.
+     * @return string
+     */
+    private function with_stock_push( $orderby ) {
+        $stock_sql = StockPushRules::order_sql( $this->current_stock_statuses );
+        return ( $stock_sql ? $stock_sql . ', ' . $orderby : $orderby );
+    }
+
+    /**
+     * Get the JOIN clause that the regular order expression reads from.
+     *
+     * @param int $category_id Category term ID, 0 for global sorting.
+     * @return string
+     */
+    public static function regular_order_join_sql( $category_id ) {
+        global $wpdb;
+        $table_name = Database::get_table_name();
+        $category_id = absint( $category_id );
+        $join = " LEFT JOIN {$table_name} AS rwpp_order\n\t\t\t\t   ON {$wpdb->posts}.ID = rwpp_order.product_id\n\t\t\t\t   AND rwpp_order.category_id = {$category_id}";
+        // Fallback: also join postmeta for unmigrated category sort data.
+        if ( $category_id > 0 ) {
+            $meta_key = 'rwpp_sortorder_' . $category_id;
+            $join .= $wpdb->prepare( " LEFT JOIN {$wpdb->postmeta} AS rwpp_meta\n\t\t\t\t  ON {$wpdb->posts}.ID = rwpp_meta.post_id\n\t\t\t\t  AND rwpp_meta.meta_key = %s", $meta_key );
         }
         return $join;
     }
@@ -1168,17 +1353,45 @@ class Plugin {
      */
     public function orderby_product_order( $orderby, $query ) {
         // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
-        global $wpdb;
         if ( isset( $this->current_category_id ) && $this->current_category_id >= 0 ) {
-            if ( $this->current_category_id > 0 ) {
-                // Category sorting: custom_order -> legacy postmeta -> menu_order -> unsorted.
-                $orderby = "COALESCE(rwpp_order.sort_order, CAST(rwpp_meta.meta_value AS UNSIGNED), {$wpdb->posts}.menu_order, 9999) ASC, {$wpdb->posts}.post_title ASC";
-            } else {
-                // Global sorting: custom_order -> menu_order -> unsorted.
-                $orderby = "COALESCE(rwpp_order.sort_order, {$wpdb->posts}.menu_order, 9999) ASC, {$wpdb->posts}.post_title ASC";
-            }
+            $orderby = $this->with_stock_push( $this->regular_order_sql( $this->current_category_id ) );
         }
         return $orderby;
+    }
+
+    /**
+     * Set ORDER BY clause while a sort schedule is live.
+     *
+     * Products in the scheduled preset come first, the rest keep the regular order.
+     *
+     * @param string   $orderby ORDER BY clause.
+     * @param WP_Query $query   The WP_Query instance.
+     * @return string Modified ORDER BY clause.
+     */
+    public function orderby_schedule_order( $orderby, $query ) {
+        // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed
+        if ( empty( $this->current_preset_orders ) ) {
+            return $this->with_stock_push( $this->regular_order_sql( $this->current_category_id ) );
+        }
+        return $this->with_stock_push( 'COALESCE(rwpp_preset.preset_order, 999999) ASC, ' . $this->regular_order_sql( $this->current_category_id ) );
+    }
+
+    /**
+     * Get the regular (non-scheduled) ORDER BY clause for a category.
+     *
+     * Needs the JOIN from regular_order_join_sql().
+     *
+     * @param int $category_id Category term ID, 0 for global sorting.
+     * @return string
+     */
+    public static function regular_order_sql( $category_id ) {
+        global $wpdb;
+        if ( $category_id > 0 ) {
+            // Category sorting: custom_order -> legacy postmeta -> menu_order -> unsorted.
+            return "COALESCE(rwpp_order.sort_order, CAST(rwpp_meta.meta_value AS UNSIGNED), {$wpdb->posts}.menu_order, 9999) ASC, {$wpdb->posts}.post_title ASC";
+        }
+        // Global sorting: custom_order -> menu_order -> unsorted.
+        return "COALESCE(rwpp_order.sort_order, {$wpdb->posts}.menu_order, 9999) ASC, {$wpdb->posts}.post_title ASC";
     }
 
     /**
@@ -1417,33 +1630,45 @@ class Plugin {
     }
 
     /**
-     * Remove WordPress default admin footer
+     * Print PRO badge styles on every admin page, since the badge also shows
+     * in the admin menu. The admin footer is hidden in main.css, which only
+     * loads on plugin pages.
      *
      * @return void
      */
-    public function remove_admin_footer() {
+    public function print_pro_badge_styles() {
         echo '<style>
-			#wpfooter {
-				display: none !important;
-			}
 			/* PRO Badge Styling */
 			.rwpp-pro-badge {
 				display: inline-block;
-				background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-				color: #fff;
+				background: #f0b849;
+				color: #1e1e1e;
 				font-size: 9px;
 				line-height: 1.2;
 				font-weight: 700;
-				padding: 2px 4px;
-				border-radius: 3px;
+				padding: 2px 6px;
+				border-radius: 9999px;
 				margin-left: 6px;
 				margin-top: -2px;
 				vertical-align: middle;
 				text-transform: uppercase;
 				letter-spacing: 0.5px;
-				box-shadow: 0 1px 3px rgba(245, 158, 11, 0.3);
 			}
 		</style>';
+    }
+
+    /**
+     * AJAX: save the current user's products view (list or grid).
+     */
+    public function save_products_view_handler() {
+        if ( !isset( $_POST['nonce'] ) || !wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'rwpp-ajax-nonce' ) || !Helpers::user_has_permission() ) {
+            wp_send_json_error( null, 403 );
+        }
+        $view = Helpers::sanitize_products_view( ( isset( $_POST['view'] ) ? sanitize_key( wp_unslash( $_POST['view'] ) ) : '' ) );
+        update_user_meta( get_current_user_id(), Helpers::PRODUCTS_VIEW_META, $view );
+        wp_send_json_success( [
+            'view' => $view,
+        ] );
     }
 
     /**

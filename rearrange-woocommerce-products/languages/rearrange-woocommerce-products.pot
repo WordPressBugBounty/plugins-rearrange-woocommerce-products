@@ -1,153 +1,1904 @@
-#, fuzzy
+# Copyright (C) 2026 Aslam Doctor
+# This file is distributed under the GPL v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Rearrange Woocommerce Products\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-06-27 05:24+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Rearrange Products for WooCommerce 6.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/rearrange-woocommerce-products\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: \n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.6.1; wp-5.9.3\n"
-"X-Domain: rearrange-woocommerce-products"
+"POT-Creation-Date: 2026-10-29T05:54:55+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: rearrange-woocommerce-products\n"
 
-#: views/template-parts/-footer.php:14
-msgid "5 Star Ratings"
+#. Plugin Name of the plugin
+#: rearrange-woocommerce-products.php
+#: includes/Plugin.php:442
+#: views/template-parts/header.php:25
+msgid "Rearrange Products for WooCommerce"
 msgstr ""
 
-#. Description of the plugin
-msgid ""
-"a WordPress plugin to Rearrange Woocommerce Products listed on the Shop page"
-msgstr ""
-
-#: views/-rearrange-all-products.php:19 views/-rearrange-all-products.php:24
-msgid "after deactivating or deleting the plugin."
-msgstr ""
-
-#: rearrange-woocommerce-products.php:217
-#: rearrange-woocommerce-products.php:276
-msgid "All products are rearranged now."
-msgstr ""
-
-#. Author of the plugin
-msgid "Aslam Doctor"
-msgstr ""
-
-#: views/template-parts/-footer.php:16
-msgid "Buy me a coffee"
-msgstr ""
-
-#: views/template-parts/-product.php:33
-msgid "Edit Product"
-msgstr ""
-
-#: views/template-parts/-footer.php:15
-msgid "Facing issues?"
-msgstr ""
-
-#. Author URI of the plugin
-msgid "https://aslamdoctor.com/"
-msgstr ""
-
-#. URI of the plugin
+#. Plugin URI of the plugin
+#: rearrange-woocommerce-products.php
 msgid "https://wordpress.org/plugins/rearrange-woocommerce-products/"
 msgstr ""
 
-#: views/-rearrange-all-products.php:26
-msgid "If you are facing any issues, try the "
+#. Description of the plugin
+#: rearrange-woocommerce-products.php
+msgid "A WordPress plugin to rearrange Products for WooCommerce listed on the Shop page with drag-and-drop functionality."
 msgstr ""
 
-#: views/template-parts/-footer.php:14
-msgid "If you like this plugin, please give"
+#. Author of the plugin
+#: rearrange-woocommerce-products.php
+msgid "Aslam Doctor"
 msgstr ""
 
-#: views/-rearrange-all-products.php:16
-msgid "Important Notes"
+#. Author URI of the plugin
+#: rearrange-woocommerce-products.php
+msgid "https://aslamdoctor.com/"
 msgstr ""
 
-#: views/template-parts/-product.php:20
-msgid "Move one step down"
+#: includes/ImportExport__premium_only.php:222
+msgid "File not found."
 msgstr ""
 
-#: views/template-parts/-product.php:19
-msgid "Move one step up"
+#: includes/ImportExport__premium_only.php:232
+msgid "File size exceeds 10MB limit."
 msgstr ""
 
-#: views/template-parts/-product.php:18
-msgid "Move to bottom of list"
+#: includes/ImportExport__premium_only.php:242
+msgid "Failed to read file."
 msgstr ""
 
-#: views/template-parts/-product.php:17
-msgid "Move to top of list"
+#: includes/ImportExport__premium_only.php:250
+msgid "Invalid JSON format."
 msgstr ""
 
-#: rearrange-woocommerce-products.php:135
-msgid "Please activate Woocommerce plugin before using"
+#: includes/ImportExport__premium_only.php:275
+msgid "Unknown export type."
 msgstr ""
 
-#: rearrange-woocommerce-products.php:135
-msgid "plugin"
+#: includes/ImportExport__premium_only.php:291
+msgid "Missing export_type field."
 msgstr ""
 
-#: views/-rearrange-all-products.php:19 views/-rearrange-all-products.php:24
-msgid "Products arranged below"
+#: includes/ImportExport__premium_only.php:298
+msgid "Missing export_version field."
 msgstr ""
 
-#: rearrange-woocommerce-products.php:166
-#: rearrange-woocommerce-products.php:167
+#: includes/ImportExport__premium_only.php:305
+msgid "Missing or invalid metadata."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:316
+msgid "Missing or invalid products data."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:323
+msgid "Missing or invalid preset_data."
+msgstr ""
+
+#. translators: %s: category name
+#: includes/ImportExport__premium_only.php:358
+#, php-format
+msgid "Category \"%s\" not found. Please create the category first or select a different import file."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:412
+#: includes/ImportExport__premium_only.php:576
+msgid "Products with matching sku were not found on this site, so nothing got imported."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:423
+msgid "Global sort order"
+msgstr ""
+
+#. translators: %s: category name
+#: includes/ImportExport__premium_only.php:428
+#, php-format
+msgid "Category \"%s\""
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:430
+msgid "Category sort order"
+msgstr ""
+
+#. translators: 1: 'Global sort order' or 'Category "Name"', 2: number of imported products
+#: includes/ImportExport__premium_only.php:435
+#, php-format
+msgid "%1$s imported and applied successfully. %2$d products imported."
+msgstr ""
+
+#. translators: %d: number of skipped products
+#: includes/ImportExport__premium_only.php:439
+#: includes/ImportExport__premium_only.php:610
+#, php-format
+msgid "%d products were not imported as the products with matching sku were not found on this site."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:452
+msgid "Failed to update sort orders in database."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:473
+msgid "Preset name is missing from import file."
+msgstr ""
+
+#. translators: %s: category name
+#: includes/ImportExport__premium_only.php:485
+#, php-format
+msgid "Category \"%s\" not found. Please create the category first."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:499
+msgid "No product orders found in preset data."
+msgstr ""
+
+#. translators: %s: product SKU
+#: includes/ImportExport__premium_only.php:559
+#, php-format
+msgid "Matched product by SKU: %s"
+msgstr ""
+
+#. translators: %s: product SKU
+#: includes/ImportExport__premium_only.php:563
+#, php-format
+msgid "Product not found (SKU: %s)"
+msgstr ""
+
+#. translators: %s: product name
+#: includes/ImportExport__premium_only.php:568
+#, php-format
+msgid "Product not found: %s"
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:593
+msgid "Preset created but failed to apply sort order."
+msgstr ""
+
+#. translators: 1: new preset name, 2: original preset name
+#: includes/ImportExport__premium_only.php:602
+#, php-format
+msgid "Preset imported and applied successfully as \"%1$s\" (original name \"%2$s\" was already in use)."
+msgstr ""
+
+#. translators: %s: preset name
+#: includes/ImportExport__premium_only.php:605
+#, php-format
+msgid "Preset \"%s\" imported and applied successfully."
+msgstr ""
+
+#: includes/ImportExport__premium_only.php:624
+msgid "Failed to create preset."
+msgstr ""
+
+#: includes/Plugin.php:344
+#: includes/Plugin.php:833
 msgid "Rearrange Products"
 msgstr ""
 
-#. Name of the plugin
-#: rearrange-woocommerce-products.php:135 views/template-parts/-header.php:14
-msgid "Rearrange Woocommerce Products"
-msgstr ""
-
-#: views/template-parts/-footer.php:15
-msgid "Request Support"
-msgstr ""
-
-#: views/template-parts/-tab-all-products.php:61
-msgid "Save Changes"
-msgstr ""
-
-#: views/template-parts/-tab-category-products.php:25
-msgid "Select Product Category"
-msgstr ""
-
-#: views/template-parts/-header.php:19
+#: includes/Plugin.php:345
+#: includes/Plugin.php:500
+#: includes/Plugin.php:501
+#: views/template-parts/header.php:39
 msgid "Sort by Categories"
 msgstr ""
 
-#: views/template-parts/-header.php:17
+#: includes/Plugin.php:442
+msgid "Please activate Woocommerce plugin before using"
+msgstr ""
+
+#: includes/Plugin.php:442
+msgid "plugin"
+msgstr ""
+
+#: includes/Plugin.php:489
+#: includes/Plugin.php:490
+msgid "Rearrange My Products"
+msgstr ""
+
+#: includes/Plugin.php:511
+#: includes/Plugin.php:512
+#: includes/Upsell.php:128
+#: views/template-parts/header.php:42
+msgid "Presets"
+msgstr ""
+
+#: includes/Plugin.php:522
+#: includes/Plugin.php:523
+#: includes/Upsell.php:141
+#: views/template-parts/header.php:49
+#: views/template-parts/tab-schedules.php:76
+msgid "Schedules"
+msgstr ""
+
+#: includes/Plugin.php:533
+#: includes/Plugin.php:534
+#: includes/Upsell.php:154
+#: views/template-parts/header.php:56
+#: views/template-parts/tab-smart-sort.php:107
+msgid "Smart Sort"
+msgstr ""
+
+#: includes/Plugin.php:544
+#: includes/Plugin.php:545
+#: includes/Upsell.php:167
+#: views/template-parts/header.php:63
+#: views/template-parts/tab-import-export.php:108
+msgid "Import / Export"
+msgstr ""
+
+#: includes/Plugin.php:553
+#: includes/Plugin.php:554
+#: views/template-parts/header.php:69
+#: views/template-parts/tab-settings.php:13
+msgid "Settings"
+msgstr ""
+
+#: includes/Plugin.php:562
+#: includes/Plugin.php:563
+#: views/template-parts/header.php:71
+#: views/template-parts/tab-troubleshooting.php:13
+msgid "Troubleshooting"
+msgstr ""
+
+#: includes/Plugin.php:636
+#: includes/Plugin.php:1917
+msgid "Invalid security token."
+msgstr ""
+
+#: includes/Plugin.php:640
+#: includes/Plugin.php:1921
+msgid "Insufficient permissions."
+msgstr ""
+
+#: includes/Plugin.php:644
+msgid "WPML is not active on this site."
+msgstr ""
+
+#: includes/Plugin.php:650
+msgid "Resync could not run. Please check the error log for details."
+msgstr ""
+
+#: includes/Plugin.php:654
+msgid "Only one language is configured in WPML, nothing to sync."
+msgstr ""
+
+#. translators: 1: number of translated product rows updated, 2: number of languages
+#: includes/Plugin.php:661
+#, php-format
+msgid "Resync completed. Updated %1$d translated product orders across %2$d additional language(s)."
+msgstr ""
+
+#: includes/Plugin.php:720
+#: includes/Plugin.php:813
+msgid "All products are rearranged now."
+msgstr ""
+
+#: includes/Plugin.php:726
+#: includes/Plugin.php:819
+msgid "An error occurred while rearranging products."
+msgstr ""
+
+#: includes/Plugin.php:1902
+msgid "Failed to load products."
+msgstr ""
+
+#. translators: 1: number of global records migrated, 2: number of category records migrated
+#: includes/Plugin.php:1931
+#, php-format
+msgid "Migration completed successfully. Migrated %1$d global and %2$d category sorting records."
+msgstr ""
+
+#: includes/Plugin.php:1940
+msgid "Migration failed. Please check the error log for details."
+msgstr ""
+
+#: includes/Plugin.php:2073
+msgid "No products match the selected sorting criteria."
+msgstr ""
+
+#: includes/Plugin.php:2074
+msgid "Products exist in this category, but none match the selected sorting condition."
+msgstr ""
+
+#: includes/Plugin.php:2103
+msgid "Smart Sort applied successfully! Products have been rearranged."
+msgstr ""
+
+#. translators: %d: number of products sorted
+#: includes/Plugin.php:2105
+#, php-format
+msgid "%d products were sorted."
+msgstr ""
+
+#: includes/Plugin.php:2110
+msgid "An error occurred while applying Smart Sort: "
+msgstr ""
+
+#: includes/Plugin.php:2440
+#: includes/Plugin.php:2476
+#: includes/Plugin.php:2516
+#: includes/Plugin.php:2548
+#: includes/Plugin.php:2612
+#: includes/Plugin.php:2655
+#: includes/Plugin.php:2687
+#: includes/Plugin.php:2781
+#: includes/Plugin.php:2862
+#: includes/Plugin.php:2901
+#: includes/Plugin.php:2972
+#: includes/Plugin.php:3004
+#: includes/Plugin.php:3095
+#: includes/Plugin.php:3156
+msgid "Security check failed."
+msgstr ""
+
+#: includes/Plugin.php:2444
+#: includes/Plugin.php:2480
+#: includes/Plugin.php:2520
+#: includes/Plugin.php:2552
+#: includes/Plugin.php:2616
+#: includes/Plugin.php:2659
+#: includes/Plugin.php:2691
+#: includes/Plugin.php:2785
+#: includes/Plugin.php:2866
+#: includes/Plugin.php:2905
+#: includes/Plugin.php:2976
+#: includes/Plugin.php:3008
+#: includes/Plugin.php:3099
+#: includes/Plugin.php:3160
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/Plugin.php:2459
+#: includes/Plugin.php:3078
+msgid "Preset saved successfully!"
+msgstr ""
+
+#: includes/Plugin.php:2464
+msgid "Failed to save preset. Please check the preset name and try again."
+msgstr ""
+
+#: includes/Plugin.php:2527
+#: includes/Plugin.php:2559
+#: includes/Plugin.php:2623
+#: includes/Plugin.php:2666
+#: includes/Plugin.php:2699
+msgid "Invalid preset ID."
+msgstr ""
+
+#: includes/Plugin.php:2536
+#: includes/Plugin.php:2629
+msgid "Preset not found."
+msgstr ""
+
+#: includes/Plugin.php:2570
+#: includes/Plugin.php:2704
+#: includes/Plugin.php:3018
+msgid "Preset name is required."
+msgstr ""
+
+#: includes/Plugin.php:2575
+#: includes/Plugin.php:2709
+#: includes/Plugin.php:3023
+msgid "Preset name must be 3-100 characters long."
+msgstr ""
+
+#: includes/Plugin.php:2580
+#: includes/Plugin.php:2714
+#: includes/Plugin.php:3028
+msgid "A preset with this name already exists. Please enter a different name."
+msgstr ""
+
+#: includes/Plugin.php:2598
+msgid "Preset updated successfully!"
+msgstr ""
+
+#: includes/Plugin.php:2600
+msgid "Failed to update preset. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:2641
+msgid "Preset deleted successfully!"
+msgstr ""
+
+#: includes/Plugin.php:2643
+msgid "Failed to delete preset. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:2673
+msgid "Preset applied successfully!"
+msgstr ""
+
+#: includes/Plugin.php:2675
+msgid "Failed to apply preset."
+msgstr ""
+
+#: includes/Plugin.php:2723
+msgid "Preset duplicated successfully!"
+msgstr ""
+
+#: includes/Plugin.php:2728
+msgid "Failed to duplicate preset. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:2743
+msgid "The name needs to be 3 to 100 characters long."
+msgstr ""
+
+#: includes/Plugin.php:2745
+msgid "Choose a preset for this schedule."
+msgstr ""
+
+#: includes/Plugin.php:2747
+msgid "The end time must come after the start time."
+msgstr ""
+
+#: includes/Plugin.php:2749
+msgid "The end time has already passed. Pick a later time."
+msgstr ""
+
+#: includes/Plugin.php:2751
+msgid "Choose what happens when the schedule ends."
+msgstr ""
+
+#: includes/Plugin.php:2753
+msgid "That preset no longer exists. Pick another one."
+msgstr ""
+
+#. translators: %s: name of the schedule that conflicts
+#: includes/Plugin.php:2757
+#, php-format
+msgid "This overlaps with \"%s\", which covers the same products. Change the dates or end that schedule first."
+msgstr ""
+
+#: includes/Plugin.php:2761
+#: includes/Plugin.php:2911
+#: includes/Plugin.php:2982
+msgid "That schedule no longer exists. Reload the page and try again."
+msgstr ""
+
+#: includes/Plugin.php:2763
+#: includes/SortSchedules__premium_only.php:228
+msgid "Only a running schedule can be ended."
+msgstr ""
+
+#: includes/Plugin.php:2765
+msgid "The schedule's order couldn't be saved yet. Try again in a few minutes."
+msgstr ""
+
+#: includes/Plugin.php:2767
+msgid "This schedule has ended or its preset was deleted, so it can no longer be edited. Reload the page to see its status."
+msgstr ""
+
+#: includes/Plugin.php:2769
+msgid "The schedule could not be saved. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:2791
+msgid "Creating and editing schedules needs an active Pro license."
+msgstr ""
+
+#: includes/Plugin.php:2812
+msgid "Enter a valid start and end time."
+msgstr ""
+
+#: includes/Plugin.php:2825
+msgid "This schedule has already started, so only the end time and end action can change. Reload the page and try again."
+msgstr ""
+
+#: includes/Plugin.php:2848
+msgid "Schedule updated."
+msgstr ""
+
+#: includes/Plugin.php:2849
+msgid "Schedule saved."
+msgstr ""
+
+#: includes/Plugin.php:2872
+msgid "Ending a schedule early needs an active Pro license. You can still delete it."
+msgstr ""
+
+#: includes/Plugin.php:2890
+msgid "The schedule has ended."
+msgstr ""
+
+#: includes/Plugin.php:2915
+msgid "Schedule deleted."
+msgstr ""
+
+#: includes/Plugin.php:2918
+msgid "The schedule could not be deleted. Please try again."
+msgstr ""
+
+#. translators: %s: schedule name
+#: includes/Plugin.php:2956
+#, php-format
+msgid "Schedule '%s' can't run because its preset was deleted."
+msgstr ""
+
+#: includes/Plugin.php:3066
+msgid "No products found to save."
+msgstr ""
+
+#: includes/Plugin.php:3083
+msgid "Failed to save preset. Please try again."
+msgstr ""
+
+#: includes/Plugin.php:3114
+msgid "Please select a category to export."
+msgstr ""
+
+#: includes/Plugin.php:3122
+msgid "Please select a preset to export."
+msgstr ""
+
+#: includes/Plugin.php:3133
+msgid "Failed to generate export data."
+msgstr ""
+
+#: includes/Plugin.php:3165
+msgid "No file uploaded."
+msgstr ""
+
+#: includes/Plugin.php:3172
+msgid "File upload error."
+msgstr ""
+
+#: includes/Plugin.php:3186
+msgid "Invalid file type. Only JSON files are allowed."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:106
+#: includes/SortSchedules__premium_only.php:189
+#: includes/SortSchedules__premium_only.php:251
+msgid "The schedule could not be saved."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:137
+#: includes/SortSchedules__premium_only.php:223
+msgid "Schedule not found."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:142
+msgid "This schedule has ended or its preset was deleted, so it can no longer be edited."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:274
+msgid "The schedule order could not be saved."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:1033
+msgid "The schedule details are not valid."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:1038
+msgid "The selected preset no longer exists."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:1061
+msgid "Another schedule already covers part of this time window."
+msgstr ""
+
+#: includes/SortSchedules__premium_only.php:1110
+#: views/template-parts/tab-schedules.php:201
+msgid "Global"
+msgstr ""
+
+#: includes/Upsell.php:116
+#: views/template-parts/upgrade-notice.php:51
+#: views/template-parts/upgrade-notice.php:114
+msgid "Start free trial"
+msgstr ""
+
+#: includes/Upsell.php:116
+#: views/template-parts/account-upgrade-card.php:34
+#: views/template-parts/upgrade-notice.php:52
+#: views/template-parts/upgrade-notice.php:54
+#: views/template-parts/upgrade-notice.php:112
+msgid "See pricing"
+msgstr ""
+
+#: includes/Upsell.php:129
+msgid "Save an arrangement and bring it back in one click"
+msgstr ""
+
+#: includes/Upsell.php:130
+msgid "Keep your favourite product orders, switch between them for sales or seasons, and apply them to any category."
+msgstr ""
+
+#: includes/Upsell.php:132
+msgid "Save the current order with a name and a note"
+msgstr ""
+
+#: includes/Upsell.php:133
+msgid "Apply a saved order to the whole store or one category"
+msgstr ""
+
+#: includes/Upsell.php:134
+msgid "Duplicate a preset to try a variation"
+msgstr ""
+
+#: includes/Upsell.php:142
+msgid "Got a sale coming up?"
+msgstr ""
+
+#: includes/Upsell.php:143
+msgid "Pick a preset and a date range. The order switches on at the start and goes back on its own when the sale ends."
+msgstr ""
+
+#: includes/Upsell.php:145
+msgid "Set up a sale order days in advance"
+msgstr ""
+
+#: includes/Upsell.php:146
+msgid "Restore the previous order automatically when it ends"
+msgstr ""
+
+#: includes/Upsell.php:147
+msgid "Schedule the whole store or a single category"
+msgstr ""
+
+#: includes/Upsell.php:155
+msgid "Sort hundreds of products in one click"
+msgstr ""
+
+#: includes/Upsell.php:156
+msgid "Order products by best sellers, rating, stock status, price or date instead of dragging them one by one."
+msgstr ""
+
+#: includes/Upsell.php:158
+msgid "Put best sellers or in-stock products first"
+msgstr ""
+
+#: includes/Upsell.php:159
+msgid "Sort the whole store or one category"
+msgstr ""
+
+#: includes/Upsell.php:160
+msgid "Fine-tune the result with drag and drop afterwards"
+msgstr ""
+
+#: includes/Upsell.php:168
+msgid "Back up your product order or move it to another site"
+msgstr ""
+
+#: includes/Upsell.php:169
+msgid "Export every arrangement to a file and import it on staging, a new store or after a reset."
+msgstr ""
+
+#: includes/Upsell.php:171
+msgid "Keep a backup before big catalog changes"
+msgstr ""
+
+#: includes/Upsell.php:172
+msgid "Copy your order from staging to the live store"
+msgstr ""
+
+#: includes/Upsell.php:173
+msgid "Includes category orders and presets"
+msgstr ""
+
+#: includes/Upsell.php:192
+msgid "Single site"
+msgstr ""
+
+#: includes/Upsell.php:193
+msgid "1 store"
+msgstr ""
+
+#: includes/Upsell.php:196
+msgid "Growth"
+msgstr ""
+
+#: includes/Upsell.php:197
+msgid "Up to 5 stores"
+msgstr ""
+
+#: includes/Upsell.php:200
+msgid "Agency"
+msgstr ""
+
+#: includes/Upsell.php:201
+msgid "Up to 25 stores"
+msgstr ""
+
+#: includes/Upsell.php:273
+msgid "Saved. Want this order to switch back on its own after a sale?"
+msgstr ""
+
+#: includes/Upsell.php:274
+msgid "See Schedules"
+msgstr ""
+
+#: includes/Upsell.php:277
+msgid "Saved. Want to keep this order and bring it back later?"
+msgstr ""
+
+#: includes/Upsell.php:278
+msgid "See Presets"
+msgstr ""
+
+#: includes/Upsell.php:281
+msgid "Saved. Tired of dragging? Sort by best sellers or stock in one click."
+msgstr ""
+
+#: includes/Upsell.php:282
+msgid "See Smart Sort"
+msgstr ""
+
+#: includes/Upsell.php:299
+msgid "Dismiss"
+msgstr ""
+
+#: views/template-parts/account-upgrade-card.php:19
+msgid "Free plan"
+msgstr ""
+
+#: views/template-parts/account-upgrade-card.php:22
+msgid "Get the Pro tools for sorting"
+msgstr ""
+
+#: views/template-parts/account-upgrade-card.php:23
+msgid "Save orders as presets, schedule them for sales, sort hundreds of products at once and move your order between sites. Licenses cover 1, 5 or 25 stores."
+msgstr ""
+
+#: views/template-parts/header.php:29
+msgid "Rate Plugin"
+msgstr ""
+
+#: views/template-parts/header.php:30
+msgid "Get Support"
+msgstr ""
+
+#: views/template-parts/header.php:37
 msgid "Sort by Products"
 msgstr ""
 
-#: views/-rearrange-all-products.php:26
-msgid "steps first."
+#: views/template-parts/page-nav-buttons.php:14
+#: views/template-parts/page-nav-buttons.php:16
+msgid "Back to Top"
 msgstr ""
 
-#: views/-rearrange-all-products.php:26
-msgid "troubleshooting"
+#: views/template-parts/page-nav-buttons.php:18
+#: views/template-parts/page-nav-buttons.php:20
+msgid "Jump to Bottom"
 msgstr ""
 
-#: views/-rearrange-all-products.php:17
+#: views/template-parts/pro-preview-modal.php:19
+#: views/template-parts/tab-all-products.php:163
+#: views/template-parts/tab-category-products.php:343
+#: views/template-parts/tab-import-export.php:264
+#: views/template-parts/tab-smart-sort.php:186
+msgid "Close modal"
+msgstr ""
+
+#: views/template-parts/pro-preview-modal.php:25
+msgid "Presets screen"
+msgstr ""
+
+#: views/template-parts/pro-preview-modal.php:39
+#: views/template-parts/upgrade-notice.php:60
+msgid "3-day free trial. Cancel any time."
+msgstr ""
+
+#: views/template-parts/pro-preview-modal.php:45
+msgid "See all Pro features"
+msgstr ""
+
+#: views/template-parts/product.php:30
+msgid "Instock"
+msgstr ""
+
+#: views/template-parts/product.php:32
+msgid "Outofstock"
+msgstr ""
+
+#: views/template-parts/product.php:36
+msgid "Shown last"
+msgstr ""
+
+#: views/template-parts/product.php:39
+msgid "Private"
+msgstr ""
+
+#: views/template-parts/product.php:50
+#: views/template-parts/tab-sort-presets.php:171
+msgid "More actions"
+msgstr ""
+
+#: views/template-parts/product.php:55
+#: views/template-parts/product.php:57
+msgid "Move to top"
+msgstr ""
+
+#: views/template-parts/product.php:59
+#: views/template-parts/product.php:61
+msgid "Move up"
+msgstr ""
+
+#: views/template-parts/product.php:63
+#: views/template-parts/product.php:65
+msgid "Move down"
+msgstr ""
+
+#: views/template-parts/product.php:67
+#: views/template-parts/product.php:69
+msgid "Move to bottom"
+msgstr ""
+
+#: views/template-parts/product.php:71
+#: views/template-parts/product.php:72
+#: views/template-parts/view-switch.php:25
+msgid "View"
+msgstr ""
+
+#: views/template-parts/product.php:74
+#: views/template-parts/product.php:75
+#: views/template-parts/tab-schedules.php:158
+#: views/template-parts/tab-sort-presets.php:177
+msgid "Edit"
+msgstr ""
+
+#. translators: 1: schedule name, 2: end date and time, 3: preset name
+#: views/template-parts/schedule-notice.php:56
+#, php-format
+msgid "'%1$s' is live until %2$s and its order will replace this one when it ends. Changes you make here to products in '%3$s' will be overwritten. To change what shoppers see now, edit the preset."
+msgstr ""
+
+#. translators: 1: schedule name, 2: end date and time, 3: preset name
+#: views/template-parts/schedule-notice.php:65
+#, php-format
+msgid "'%1$s' is live until %2$s. You're editing your regular order, which returns when it ends. To change what shoppers see now, edit the '%3$s' preset."
+msgstr ""
+
+#: views/template-parts/schedule-notice.php:79
+#: views/template-parts/tab-schedules.php:161
+msgid "End now"
+msgstr ""
+
+#: views/template-parts/stock-push-notice.php:17
+msgid "Out-of-stock and backorder products are shown last on your store. The list below keeps your saved order."
+msgstr ""
+
+#: views/template-parts/stock-push-notice.php:18
+msgid "Out-of-stock products are shown last on your store. The list below keeps your saved order."
+msgstr ""
+
+#: views/template-parts/stock-push-notice.php:23
+msgid "Change"
+msgstr ""
+
+#. translators: %d: number of products
+#: views/template-parts/tab-all-products.php:76
+#: views/template-parts/tab-category-products.php:221
+#, php-format
+msgid "Found %d products"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:112
+#: views/template-parts/tab-category-products.php:283
+msgid "Load More Products"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:123
+#: views/template-parts/tab-all-products.php:173
+#: views/template-parts/tab-category-products.php:294
+#: views/template-parts/tab-category-products.php:353
+#: views/template-parts/tab-sort-presets.php:246
+msgid "Save Changes"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:126
+#: views/template-parts/tab-category-products.php:297
+msgid "Save as Preset"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:134
+#: views/template-parts/tab-category-products.php:305
 msgid "Use \"single click\" to select multiple products and drag them."
 msgstr ""
 
-#: views/template-parts/-product.php:32
-msgid "View Product"
+#: views/template-parts/tab-all-products.php:143
+msgid "No Products Available"
 msgstr ""
 
-#: views/template-parts/-product.php:21
-msgid "View product info"
+#: views/template-parts/tab-all-products.php:144
+msgid "It looks like you don't have any published products yet. Create your first product in WooCommerce to start arranging your product order."
 msgstr ""
 
-#: views/-rearrange-all-products.php:19
-msgid "will be reset"
+#: views/template-parts/tab-all-products.php:147
+msgid "Create Product"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:162
+#: views/template-parts/tab-category-products.php:342
+msgid "Confirm Changes"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:166
+#: views/template-parts/tab-category-products.php:346
+msgid "Are you sure you want to save the product order changes?"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:170
+#: views/template-parts/tab-all-products.php:218
+#: views/template-parts/tab-category-products.php:350
+#: views/template-parts/tab-category-products.php:398
+#: views/template-parts/tab-schedules.php:263
+#: views/template-parts/tab-schedules.php:282
+#: views/template-parts/tab-smart-sort.php:193
+#: views/template-parts/tab-sort-presets.php:245
+#: views/template-parts/tab-sort-presets.php:263
+#: views/template-parts/tab-sort-presets.php:302
+msgid "Cancel"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:191
+#: views/template-parts/tab-category-products.php:371
+msgid "Save Current Order as Preset"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:198
+#: views/template-parts/tab-category-products.php:378
+#: views/template-parts/tab-sort-presets.php:234
+msgid "Preset Name:"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:200
+#: views/template-parts/tab-category-products.php:380
+#: views/template-parts/tab-schedules.php:191
+#: views/template-parts/tab-sort-presets.php:235
+#: views/template-parts/tab-sort-presets.php:298
+msgid "e.g. Black Friday 2026"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:205
+#: views/template-parts/tab-category-products.php:385
+#: views/template-parts/tab-sort-presets.php:239
+msgid "Description (optional):"
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:207
+#: views/template-parts/tab-category-products.php:387
+#: views/template-parts/tab-sort-presets.php:240
+msgid "Brief description of this arrangement."
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:212
+#: views/template-parts/tab-category-products.php:392
+msgid "This will save the current product arrangement. You can restore it later from the Sort Presets page."
+msgstr ""
+
+#: views/template-parts/tab-all-products.php:221
+#: views/template-parts/tab-category-products.php:401
+msgid "Save Preset"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:20
+#: views/template-parts/tab-import-export.php:146
+#: views/template-parts/tab-smart-sort.php:135
+msgid "Select Product Category"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:168
+msgid "Use global setting (on)"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:169
+msgid "Use global setting (off)"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:170
+msgid "Show last"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:171
+msgid "Keep in place"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:175
+msgid "Out-of-stock products"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:181
+msgid "Couldn't save. Try again."
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:316
+msgid "No products in this category"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:317
+msgid "This category has no published or private products yet. Add products to it in WooCommerce, or pick another category above."
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:329
+msgid "Choose a category to sort"
+msgstr ""
+
+#: views/template-parts/tab-category-products.php:330
+msgid "Pick a category from the dropdown above to see its products, then drag them into the order shoppers should see on that category page."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:113
+msgid "Export your product sort order or import it from a backup."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:118
+#: views/template-parts/tab-import-export.php:193
+msgid "Export"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:119
+msgid "Choose what you want to export:"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:125
+msgid "Export Type"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:128
+msgid "Global Sort Order"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:129
+msgid "Category Sort Order"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:130
+#: views/template-parts/tab-schedules.php:112
+msgid "Preset"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:137
+msgid "Export all products with global sort order (shop page)"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:143
+msgid "Select Category"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:158
+msgid "Select Preset"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:160
+msgid "Select a preset..."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:176
+msgid "No presets available. Create a preset first."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:185
+msgid "No products available to export. Arrange products first."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:200
+msgid "Import"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:201
+msgid "Import product sort orders from a JSON file:"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:207
+msgid "Drag and drop your JSON file here"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:208
+msgid "or"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:210
+msgid "Browse Files"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:218
+msgid "Selected File:"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:220
+msgid "Size:"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:224
+msgid "Import File"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:231
+msgid "Note:"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:231
+msgid "The import process will automatically detect the export type and match products by SKU when product IDs don't match."
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:246
+#: views/template-parts/tab-schedules.php:293
+#: views/template-parts/tab-sort-presets.php:274
+msgid "Notice"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:253
+#: views/template-parts/tab-import-export.php:271
+#: views/template-parts/tab-schedules.php:300
+#: views/template-parts/tab-sort-presets.php:281
+msgid "Close"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:263
+msgid "Import Complete"
+msgstr ""
+
+#: views/template-parts/tab-import-export.php:267
+msgid "Import in progress..."
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:54
+msgid "Upcoming"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:55
+msgid "Active"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:56
+msgid "Finished"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:57
+msgid "Failed"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:61
+msgid "Back to regular order"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:62
+msgid "Keep this order"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:82
+msgid "Show a saved preset to shoppers for a set time, such as a sale. The regular order stays as it is and comes back when the schedule ends."
+msgstr ""
+
+#. translators: 1: current store date and time, 2: store timezone, e.g. Europe/Paris or +02:00
+#: views/template-parts/tab-schedules.php:92
+#, php-format
+msgid "Store time: %1$s (%2$s)"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:102
+#: views/template-parts/tab-schedules.php:184
+msgid "Add schedule"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:111
+msgid "Name"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:113
+msgid "Scope"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:114
+msgid "Start"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:115
+msgid "End"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:116
+msgid "When it ends"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:117
+msgid "Status"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:118
+msgid "Actions"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:144
+msgid "Deleted preset"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:163
+#: views/template-parts/tab-sort-presets.php:191
+msgid "Delete"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:172
+msgid "No schedules yet"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:173
+msgid "Pick a saved preset and a start and end time. Shoppers see that order while the schedule runs."
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:190
+msgid "Schedule name:"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:194
+msgid "Preset:"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:196
+msgid "Choose a preset"
+msgstr ""
+
+#. translators: 1: preset name, 2: scope (Global or a category name), 3: number of products
+#: views/template-parts/tab-schedules.php:218
+#, php-format
+msgid "%1$s (%2$s, %3$d product)"
+msgid_plural "%1$s (%2$s, %3$d products)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: views/template-parts/tab-schedules.php:228
+msgid "The preset and start time are locked while the schedule is running."
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:231
+msgid "Starts:"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:235
+msgid "Ends:"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:237
+msgid "The schedule stops at the start of this minute."
+msgstr ""
+
+#. translators: %s: store timezone
+#: views/template-parts/tab-schedules.php:243
+#, php-format
+msgid "Times use the store timezone (%s)."
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:251
+msgid "When it ends:"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:254
+msgid "Go back to the regular order"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:258
+msgid "Keep this order as the regular order"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:264
+msgid "Save schedule"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:275
+#: views/template-parts/tab-sort-presets.php:256
+msgid "Confirm Action"
+msgstr ""
+
+#: views/template-parts/tab-schedules.php:283
+#: views/template-parts/tab-sort-presets.php:264
+msgid "Confirm"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:14
+msgid "Configure plugin behavior and display options."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:18
+msgid "Changes have been saved."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:29
+msgid "Product Display Loop"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:31
+msgid "Choose which product loops will be affected by the custom sort order."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:36
+msgid "Apply Sorting To"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:47
+msgid "Main Loop Only"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:49
+msgid "Only applies to the main shop/category page"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:60
+msgid "All Loops"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:62
+msgid "Including shortcodes and custom queries"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:68
+msgid "Main Loop Only works for most stores. All Loops also sorts shortcodes, widgets and custom product queries, which can slow down sites that use a lot of them."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:78
+msgid "Stock-Aware Auto Push"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:80
+msgid "Show out-of-stock products after in-stock ones on your store. Your saved order doesn't change, and a restocked product goes back to its place."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:84
+msgid "WooCommerce is set to hide out-of-stock products, so only backorders can move down."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:99
+msgid "Show out-of-stock products last"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:112
+msgid "Also show backorders last"
+msgstr ""
+
+#: views/template-parts/tab-settings.php:114
+msgid "Products on backorder move down with out-of-stock ones. Applies when out-of-stock products are shown last, here or in a category."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:117
+msgid "Each category can follow this setting or override it on the Sort by Categories page. If your site uses page caching, shop pages can show the old order until the cache clears."
+msgstr ""
+
+#: views/template-parts/tab-settings.php:123
+msgid "Save Settings"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:112
+msgid "Sort products in bulk based on predefined conditions."
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:117
+msgid "Apply sort order to:"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:121
+msgid "All Products"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:125
+msgid "Products under selected category"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:132
+msgid "Select Category:"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:148
+msgid "Sort Order:"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:151
+msgid "Select Sort Order"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:152
+msgid "Best Selling First"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:153
+msgid "Most Rated First"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:154
+msgid "Alphabetical A-Z"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:155
+msgid "In Stock First"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:156
+msgid "Price: Low to High"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:157
+msgid "Price: High to Low"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:158
+msgid "Latest First"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:159
+msgid "Oldest First"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:159
+msgid "Shuffle (Random)"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:165
+#: views/template-parts/tab-smart-sort.php:196
+msgid "Apply Smart Sort"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:172
+msgid "This is a one-time action. Apply Smart Sort again for new or updated products."
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:173
+msgid "You can manually reorder products anytime after sorting."
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:185
+msgid "Confirm Smart Sort"
+msgstr ""
+
+#: views/template-parts/tab-smart-sort.php:189
+msgid "Are you sure you want to apply Smart Sort? This will rearrange your products based on the selected criteria."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:36
+msgid "Sort Presets"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:42
+msgid "Manage your saved product arrangements. Save current sort orders and restore them anytime."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:49
+msgid "Create New Preset"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:54
+msgid "Search presets..."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:66
+msgid "Global Sort"
+msgstr ""
+
+#. translators: %s: category name
+#: views/template-parts/tab-sort-presets.php:76
+#, php-format
+msgid "Category: \"%s\""
+msgstr ""
+
+#. translators: %d: number of products
+#: views/template-parts/tab-sort-presets.php:118
+#, php-format
+msgid "%d product"
+msgid_plural "%d products"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date
+#: views/template-parts/tab-sort-presets.php:130
+#, php-format
+msgid "Created: %s"
+msgstr ""
+
+#. translators: 1: start date and time, 2: end date and time
+#: views/template-parts/tab-sort-presets.php:148
+#, php-format
+msgid "Scheduled: %1$s to %2$s"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:160
+msgid "Shortcode:"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:161
+msgid "Click to copy"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:167
+msgid "Apply to Category"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:167
+msgid "Apply to Products"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:181
+msgid "Duplicate"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:186
+msgid "Schedule"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:203
+msgid "No Presets Found"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:204
+msgid "No presets match your search criteria. Try a different search term."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:209
+#: views/template-parts/tab-troubleshooting.php:32
+msgid "Tip:"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:210
+msgid "Go to \"Sort Products\" or \"Sort by Categories\" page, arrange your products, and click \"Save as Preset\" to create a new preset."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:216
+msgid "No Presets Yet"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:217
+msgid "Create your first preset by going to \"Sort Products\" or \"Sort by Categories\" page, arrange your products, and click \"Save as Preset\"."
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:228
+msgid "Edit Preset"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:291
+#: views/template-parts/tab-sort-presets.php:303
+msgid "Duplicate Preset"
+msgstr ""
+
+#: views/template-parts/tab-sort-presets.php:297
+msgid "New Preset Name:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:14
+msgid "Common issues and solutions for product sorting."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:20
+msgid "Products Aren't Showing in the Order I Arranged Them"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:23
+msgid "This usually happens because your shop's sorting preference is set differently. Here's how to fix it:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:25
+msgid "In your WordPress admin, click"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:25
+msgid "Appearance"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:25
+msgid "then"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:25
+msgid "Customize"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:26
+msgid "Look for"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:26
+msgid "WooCommerce"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:26
+msgid "in the menu on the left"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:27
+#: views/template-parts/tab-troubleshooting.php:30
+msgid "Click"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:27
+msgid "Product Catalogue"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:28
+msgid "Find the"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:28
+msgid "Default Product Sorting"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:28
+msgid "option"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:29
+msgid "Select"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:29
+msgid "\"Default sorting (custom ordering + name)\""
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:29
+msgid "from the dropdown"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:30
+msgid "Publish"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:30
+msgid "to save your changes"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:32
+msgid "Your shop must be set to use \"custom ordering\" for your arrangement to show up. Other sorting methods (like by price or newest) will override it."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:40
+msgid "Can't Save Changes with Many Products"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:43
+msgid "If you have hundreds (or thousands!) of products and saving isn't working, your server might need a boost. Think of it like your server running out of breath when trying to save all those changes at once."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:44
+msgid "What might help:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:45
+msgid "Your server has resource limits that can prevent large operations from completing. Contact your web hosting support and ask them to increase these two settings:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:47
+msgid "Memory limit"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:47
+msgid "How much RAM the plugin can use"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:48
+msgid "Execution time"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:48
+msgid "How long the save operation can take"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:50
+msgid "What to ask your hosting provider:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:51
+msgid "\"Can you increase the PHP memory_limit to 256MB or higher and max_execution_time to 300 seconds or higher?\""
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:52
+msgid "After they update it:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:52
+msgid "Come back and try saving your product order again. It should work now!"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:60
+msgid "Using a Page Builder Plugin for Product Display"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:63
+msgid "If you're using a page builder plugin (such as Elementor, Divi, WPBakery, or similar) to display your products, the custom sort order may not automatically apply. This is because page builder plugins often have their own product query settings that work independently of WooCommerce's default sorting."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:64
+msgid "What you can do:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:66
+msgid "Check your page builder's settings:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:66
+msgid "Look in your page builder's product widget/module for sorting options"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:67
+msgid "Look for \"custom order\" or \"menu order\":"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:67
+msgid "Many page builders have a \"menu order\" or \"custom order\" option in their product display settings"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:68
+msgid "Contact your page builder's support:"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:68
+msgid "If you need help configuring this, your page builder's support team will be able to guide you through their specific settings"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:77
+msgid "Re-run Database Migration"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:80
+msgid "If your category-specific product sorting is not displaying correctly on the frontend, the database migration from the previous version may not have completed successfully."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:81
+msgid "Click the button below to re-run the migration. This will re-import all sorting data from the legacy storage format into the new custom table."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:82
+msgid "Warning: This will migrate your sort order from the previous version to the new version. Any changes made to the sort order after the initial migration will be overwritten."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:85
+msgid "Re-run Migration"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:98
+msgid "Resync Sort Order to WPML Translations"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:101
+msgid "Product order is saved in your default WPML language and copied automatically to every translation each time you save. If translated products appear in the wrong order (for example after upgrading from version 6.0.0 to 6.0.3, or after adding a new language), run a full resync."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:102
+msgid "This copies the current global and category sort orders from your default-language products to all their translations. Default-language products are not changed."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:105
+msgid "Resync Translations"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:118
+msgid "System Status / Diagnostic Info"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:121
+msgid "Copy and paste this information into your support request to help us diagnose issues faster."
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:125
+msgid "Copy to Clipboard"
+msgstr ""
+
+#: views/template-parts/tab-troubleshooting.php:127
+msgid "Copied!"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:63
+msgid "Trusted by 20,000+ active stores"
+msgstr ""
+
+#. translators: %s: feature name
+#: views/template-parts/upgrade-notice.php:72
+#, php-format
+msgid "%s screen"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:81
+msgid "Also in Pro"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:82
+msgid "One license unlocks every Pro feature."
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:105
+msgid "Licenses"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:106
+msgid "Pick a license"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:107
+msgid "Every license includes all Pro features and priority support."
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:109
+msgid "Managing several stores? The Agency license covers them all."
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:126
+msgid "Best for agencies"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:136
+msgid "What store owners say"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:137
+msgid "Reviews from WordPress.org."
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:149
+msgid "medusa88"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:153
+msgid "\"Great plugin. Very happy with the new update with product images, which makes it much easier to rearrange. Had a small issue which was fixed within a day – great support!\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:170
+msgid "DesignDNA"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:174
+msgid "\"Easy to use and WORKS!!!\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:191
+msgid "dreamoutlaw"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:195
+msgid "\"OMG! What a time saver! This was a perfect solution for me. After agonizing over the thought of manually rearranging the products in my Woocommerce site, I literally installed the plugin in seconds, and rearranged my products in seconds. Results were instantaneous. Not exaggerating. Very grateful!\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:212
+msgid "TomCobbley"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:216
+msgid "\"Before I found this I spent ages trying to re-order my products in various categories. This plugin is easy to use and does a good job.\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:233
+msgid "Yuriy Chamkoriyski"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:237
+msgid "\"This plugin is very small, but very useful. It allows you to arrange your store products as you wish. The support from the author is simple outstanding! Fast and thoughfull! Thanks\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:254
+msgid "Ahmad Syauqie"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:258
+msgid "\"I tried so many attempts to arrange product orders on WooCommerce, none of them are working. After I found this plugin, and voila! It works like charms! Thanks dude, you saved my day!\""
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:274
+msgid "Go to testimonial 1"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:275
+msgid "Go to testimonial 2"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:276
+msgid "Go to testimonial 3"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:277
+msgid "Go to testimonial 4"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:278
+msgid "Go to testimonial 5"
+msgstr ""
+
+#: views/template-parts/upgrade-notice.php:279
+msgid "Go to testimonial 6"
+msgstr ""
+
+#: views/template-parts/view-switch.php:17
+msgid "List view"
+msgstr ""
+
+#: views/template-parts/view-switch.php:21
+msgid "Grid view"
 msgstr ""

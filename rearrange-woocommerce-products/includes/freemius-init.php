@@ -64,6 +64,12 @@ if ( !function_exists( 'rwpp_fs' ) ) {
         delete_option( 'rwpp_db_version' );
         delete_option( 'rwpp_migration_mode' );
         delete_option( 'rwpp_effected_loops' );
+        // Clear pending schedule events (WP-Cron and Action Scheduler).
+        wp_unschedule_hook( 'rwpp_schedule_start' );
+        wp_unschedule_hook( 'rwpp_schedule_end' );
+        if ( function_exists( 'as_unschedule_all_actions' ) ) {
+            as_unschedule_all_actions( '', [], 'rwpp' );
+        }
         // Delete postmeta (category-specific sort orders) - backwards compatibility.
         $rwpp_like_pattern = $wpdb->esc_like( 'rwpp_' ) . '%';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -76,6 +82,56 @@ if ( !function_exists( 'rwpp_fs' ) ) {
         $rwpp_presets_table = $wpdb->prefix . 'rwpp_sort_presets';
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
         $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $rwpp_presets_table ) );
+        // Drop custom table for sort schedules.
+        $rwpp_schedules_table = $wpdb->prefix . 'rwpp_sort_schedules';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $rwpp_schedules_table ) );
+        delete_option( 'rwpp_schedule_index' );
+        // Delete leftover schedule commit locks.
+        $rwpp_lock_pattern = $wpdb->esc_like( 'rwpp_schedule_commit_lock_' ) . '%';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE option_name LIKE %s', $wpdb->options, $rwpp_lock_pattern ) );
+        // Delete dismissed schedule notices for every user.
+        delete_metadata(
+            'user',
+            0,
+            'rwpp_dismissed_schedule_notices',
+            '',
+            true
+        );
+        // Delete Pro preview hint state for every user.
+        delete_metadata(
+            'user',
+            0,
+            'rwpp_upsell_save_count',
+            '',
+            true
+        );
+        delete_metadata(
+            'user',
+            0,
+            'rwpp_upsell_hint_dismissed',
+            '',
+            true
+        );
+        // Delete the list / grid view choice for every user.
+        delete_metadata(
+            'user',
+            0,
+            'rwpp_products_view',
+            '',
+            true
+        );
+        // Delete the Stock-Aware Auto Push settings and the per-category overrides.
+        delete_option( 'rwpp_stock_push' );
+        delete_option( 'rwpp_stock_push_backorders' );
+        delete_metadata(
+            'term',
+            0,
+            'rwpp_stock_push',
+            '',
+            true
+        );
     }
 
     // Hook uninstall cleanup to Freemius after_uninstall action.
@@ -103,4 +159,38 @@ if ( !function_exists( 'rwpp_fs' ) ) {
         10,
         2
     );
+    /**
+     * Style the Freemius pricing page to match the plugin's Pro promos.
+     *
+     * @return string|null Absolute path to the stylesheet, or null to keep the default look.
+     */
+    function rwpp_fs_pricing_css_path() {
+        $path = RWPP_LOCATION . '/build/pricing.css';
+        return ( file_exists( $path ) ? $path : null );
+    }
+
+    rwpp_fs()->add_filter( 'pricing/css_path', 'rwpp_fs_pricing_css_path' );
+    /**
+     * Use the colored plugin logo on the Freemius pages (pricing header, opt-in).
+     *
+     * @return string Absolute path to the logo.
+     */
+    function rwpp_fs_plugin_icon() {
+        return RWPP_LOCATION . '/assets/logo.svg';
+    }
+
+    rwpp_fs()->add_filter( 'plugin_icon', 'rwpp_fs_plugin_icon' );
+    /**
+     * Show the upgrade card on the Account page for sites without a Pro license.
+     *
+     * @return void
+     */
+    function rwpp_fs_account_upgrade_card() {
+        if ( \ReWooProducts\Upsell::has_pro() ) {
+            return;
+        }
+        require RWPP_LOCATION . '/views/template-parts/account-upgrade-card.php';
+    }
+
+    rwpp_fs()->add_action( 'after_account_details', 'rwpp_fs_account_upgrade_card' );
 }

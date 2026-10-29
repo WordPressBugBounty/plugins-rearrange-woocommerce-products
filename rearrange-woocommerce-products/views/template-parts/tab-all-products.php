@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $has_pro_license = function_exists( 'rwpp_fs' ) && rwpp_fs()->can_use_premium_code__premium_only();
 
+// List or grid, saved per user.
+$rwpp_products_view = \ReWooProducts\Helpers::get_products_view();
+
 // Determine category ID (0 for global, or specific term_id).
 $rwpp_current_term_id = 0;
 if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -62,6 +65,10 @@ $rwpp_products = new WP_Query( $rwpp_args );
 remove_filter( 'posts_join', $rwpp_join_callback, 100 );
 remove_filter( 'posts_orderby', $rwpp_orderby_callback, 100 );
 
+// Warn while a sort schedule is live for this scope.
+$rwpp_notice_category_id = $rwpp_current_term_id;
+require __DIR__ . '/schedule-notice.php';
+
 if ( $rwpp_products->have_posts() ) : ?>
 	<div class="rwpp-product-count">
 		<?php
@@ -74,10 +81,17 @@ if ( $rwpp_products->have_posts() ) : ?>
 			<span class="rwpp-selection-count">0</span>
 			<span class="rwpp-selection-text">products selected</span>
 		</span>
+
+		<?php require __DIR__ . '/view-switch.php'; ?>
 	</div>
 
+	<?php
+	$rwpp_stock_push_category_id = $rwpp_current_term_id;
+	require __DIR__ . '/stock-push-notice.php';
+	?>
+
 	<div class="rwpp-scrollable-wrapper">
-		<div id="rwpp-products-list" data-paged="1" data-max-pages="<?php echo esc_attr( $rwpp_products->max_num_pages ); ?>" data-term-id="<?php echo esc_attr( $rwpp_current_term_id ); ?>" data-total-products="<?php echo esc_attr( $rwpp_products->found_posts ); ?>">
+		<div id="rwpp-products-list" class="<?php echo esc_attr( trim( ( 'grid' === $rwpp_products_view ? 'is-grid ' : '' ) . \ReWooProducts\StockPush::list_classes( $rwpp_current_term_id ) ) ); ?>" data-paged="1" data-max-pages="<?php echo esc_attr( $rwpp_products->max_num_pages ); ?>" data-term-id="<?php echo esc_attr( $rwpp_current_term_id ); ?>" data-total-products="<?php echo esc_attr( $rwpp_products->found_posts ); ?>">
 			<?php
 			$rwpp_serial_no = 1;
 			while ( $rwpp_products->have_posts() ) :
@@ -102,10 +116,13 @@ if ( $rwpp_products->have_posts() ) : ?>
 	</div>
 
 	<div class="rwpp-footer">
+		<?php if ( ! $has_pro_license ) : ?>
+			<div id="rwpp-upsell-hint" aria-live="polite"></div>
+		<?php endif; ?>
 		<div class="rwpp-footer-actions">
 			<button id="rwpp-save-orders" class="button button-primary button-large"><?php esc_html_e( 'Save Changes', 'rearrange-woocommerce-products' ); ?></button>
 			<button id="rwpp-save-as-preset" class="button button-secondary button-large" data-category-id="0" data-has-pro-license="<?php echo $has_pro_license ? '1' : '0'; ?>">
-				<span class="dashicons dashicons-heart"></span>
+				<?php \ReWooProducts\Helpers::the_icon( 'favorite-fill' ); ?>
 				<?php esc_html_e( 'Save as Preset', 'rearrange-woocommerce-products' ); ?>
 				<?php if ( ! $has_pro_license ) : ?>
 					<span class="rwpp-pro-badge">PRO</span>
@@ -116,15 +133,17 @@ if ( $rwpp_products->have_posts() ) : ?>
 		<p class="rwpp-important-note">
 			<?php esc_html_e( 'Use "single click" to select multiple products and drag them.', 'rearrange-woocommerce-products' ); ?>
 		</p>
+
+		<?php require __DIR__ . '/page-nav-buttons.php'; ?>
 	</div><!-- .rwpp-footer -->
 <?php else : ?>
 	<div class="rwpp-tab-content rwpp-smart-sort-content">
 		<div class="rwpp-products-empty-state">
-			<div class="rwpp-empty-icon"><span class="dashicons dashicons-products"></span></div>
+			<div class="rwpp-empty-icon"><?php \ReWooProducts\Helpers::the_icon( 'inventory_2' ); ?></div>
 			<h3><?php esc_html_e( 'No Products Available', 'rearrange-woocommerce-products' ); ?></h3>
 			<p><?php esc_html_e( 'It looks like you don\'t have any published products yet. Create your first product in WooCommerce to start arranging your product order.', 'rearrange-woocommerce-products' ); ?></p>
 			<a href="<?php echo esc_url( admin_url( 'post-new.php?post_type=product' ) ); ?>" class="button button-primary">
-				<span class="dashicons dashicons-plus"></span>
+				<?php \ReWooProducts\Helpers::the_icon( 'add' ); ?>
 				<?php esc_html_e( 'Create Product', 'rearrange-woocommerce-products' ); ?>
 			</a>
 		</div>
@@ -157,6 +176,12 @@ wp_reset_postdata();
 		</div>
 	</div>
 </div>
+
+<?php
+if ( ! $has_pro_license ) {
+	require __DIR__ . '/pro-preview-modal.php';
+}
+?>
 
 <!-- Save as Preset Modal -->
 <div class="rwpp-modal" id="rwpp-save-preset-modal" aria-hidden="true">

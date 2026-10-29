@@ -18,6 +18,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Helpers {
 
 	/**
+	 * User meta key for the products view (list or grid) on the sort pages.
+	 */
+	const PRODUCTS_VIEW_META = 'rwpp_products_view';
+
+	/**
 	 * Get plugin version
 	 *
 	 * @return string Plugin version.
@@ -114,6 +119,29 @@ class Helpers {
 	}
 
 	/**
+	 * Sanitize a products view value. Only 'list' and 'grid' are valid,
+	 * anything else falls back to 'grid' (the default for users who never switched).
+	 *
+	 * @param mixed $view View value.
+	 * @return string 'list' or 'grid'.
+	 */
+	public static function sanitize_products_view( $view ) {
+		return in_array( $view, [ 'list', 'grid' ], true ) ? $view : 'grid';
+	}
+
+	/**
+	 * Get the products view saved for a user.
+	 *
+	 * @param int $user_id Optional. Defaults to the current user.
+	 * @return string 'list' or 'grid'.
+	 */
+	public static function get_products_view( $user_id = 0 ) {
+		$user_id = $user_id ? $user_id : get_current_user_id();
+
+		return self::sanitize_products_view( get_user_meta( $user_id, self::PRODUCTS_VIEW_META, true ) );
+	}
+
+	/**
 	 * Log debug message if WP_DEBUG is enabled
 	 *
 	 * @param mixed  $message Message to log.
@@ -174,6 +202,68 @@ class Helpers {
 	}
 
 	/**
+	 * Get an inline SVG icon from assets/icons (Google Material Symbols,
+	 * Outlined, weight 400, Apache-2.0).
+	 *
+	 * The SVG is sanitized with wp_kses, so the result is safe to echo.
+	 *
+	 * @param string $name        Icon file name without .svg, e.g. 'check_circle'.
+	 * @param string $extra_class Optional. Extra CSS classes.
+	 * @return string SVG markup, or an empty string if the icon doesn't exist.
+	 */
+	public static function get_icon( $name, $extra_class = '' ) {
+		static $cache = [];
+
+		$name = sanitize_file_name( $name );
+
+		if ( ! isset( $cache[ $name ] ) ) {
+			$path = RWPP_LOCATION . '/assets/icons/' . $name . '.svg';
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin file.
+			$cache[ $name ] = file_exists( $path ) ? (string) file_get_contents( $path ) : '';
+		}
+
+		if ( '' === $cache[ $name ] ) {
+			return '';
+		}
+
+		$classes = trim( 'rwpp-icon rwpp-icon-' . str_replace( '_', '-', $name ) . ' ' . $extra_class );
+		$svg     = str_replace( '<svg ', '<svg class="' . esc_attr( $classes ) . '" aria-hidden="true" focusable="false" ', $cache[ $name ] );
+
+		return wp_kses( $svg, self::get_svg_allowed_html() );
+	}
+
+	/**
+	 * Echo an inline SVG icon. See get_icon().
+	 *
+	 * @param string $name        Icon file name without .svg.
+	 * @param string $extra_class Optional. Extra CSS classes.
+	 * @return void
+	 */
+	public static function the_icon( $name, $extra_class = '' ) {
+		echo wp_kses( self::get_icon( $name, $extra_class ), self::get_svg_allowed_html() );
+	}
+
+	/**
+	 * Allowed tags and attributes for the plugin's SVG icons.
+	 *
+	 * @return array
+	 */
+	public static function get_svg_allowed_html() {
+		return [
+			'svg'  => [
+				'xmlns'       => true,
+				'viewbox'     => true,
+				'class'       => true,
+				'aria-hidden' => true,
+				'focusable'   => true,
+			],
+			'path' => [
+				'd' => true,
+			],
+		];
+	}
+
+	/**
 	 * Check if current screen is plugin admin page
 	 *
 	 * @return bool True if on plugin admin page.
@@ -183,19 +273,23 @@ class Helpers {
 			return false;
 		}
 
-		$screen = get_current_screen();
-		if ( ! $screen ) {
+		// Match the page slug, because screen IDs are built from the translated menu title.
+		if ( ! isset( $_GET['page'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
 			return false;
 		}
 
 		$plugin_pages = [
-			'toplevel_page_rwpp-page',
-			'rearrange-products_page_rwpp-sortby-categories-page',
-			'rearrange-products_page_rwpp-settings-page',
-			'rearrange-products_page_rwpp-troubleshooting-page',
+			'rwpp-page',
+			'rwpp-sortby-categories-page',
+			'rwpp-sort-presets-page',
+			'rwpp-schedules-page',
+			'rwpp-smart-sort-page',
+			'rwpp-import-export-page',
+			'rwpp-settings-page',
+			'rwpp-troubleshooting-page',
 		];
 
-		return in_array( $screen->id, $plugin_pages, true );
+		return in_array( sanitize_key( wp_unslash( $_GET['page'] ) ), $plugin_pages, true ); // phpcs:ignore WordPress.Security.NonceVerification
 	}
 
 	/**

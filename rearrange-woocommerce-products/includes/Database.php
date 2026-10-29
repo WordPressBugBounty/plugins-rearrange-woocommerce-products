@@ -1007,6 +1007,51 @@ class Database {
 	}
 
 	/**
+	 * Create or update the scheduled sorting table using dbDelta.
+	 *
+	 * @return void
+	 */
+	public static function create_schedules_table() {
+		global $wpdb;
+
+		$table_name      = $wpdb->prefix . 'rwpp_sort_schedules';
+		$charset_collate = $wpdb->get_charset_collate();
+
+		$sql = "CREATE TABLE $table_name (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			schedule_name varchar(100) NOT NULL,
+			preset_id bigint(20) unsigned NOT NULL,
+			category_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			starts_at datetime NOT NULL,
+			ends_at datetime NOT NULL,
+			end_action varchar(10) NOT NULL DEFAULT 'restore',
+			committed_at datetime DEFAULT NULL,
+			created_at datetime NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (id),
+			KEY idx_scope_window (category_id, starts_at, ends_at)
+		) $charset_collate;";
+
+		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+
+		dbDelta( $sql );
+	}
+
+	/**
+	 * Check if the schedules table exists.
+	 *
+	 * @return bool True if table exists, false otherwise.
+	 */
+	public static function schedules_table_exists() {
+		global $wpdb;
+
+		$table_name = $wpdb->prefix . 'rwpp_sort_schedules';
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		return $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === $table_name;
+	}
+
+	/**
 	 * Drop the presets table.
 	 *
 	 * WARNING: This will permanently delete all preset data.

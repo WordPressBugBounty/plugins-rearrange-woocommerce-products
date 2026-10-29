@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $has_pro_license = function_exists( 'rwpp_fs' ) && rwpp_fs()->can_use_premium_code__premium_only();
 
+// List or grid, saved per user.
+$rwpp_products_view = \ReWooProducts\Helpers::get_products_view();
+
 $rwpp_selected      = 0;
 $rwpp_selected_name = __( 'Select Product Category', 'rearrange-woocommerce-products' );
 if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -95,7 +98,7 @@ function rwpp_render_category_menu( $rwpp_categories, $rwpp_selected ) {
 			<a href="#" data-term-id="<?php echo esc_attr( $category->term_id ); ?>" data-term-name="<?php echo esc_attr( $category->name ); ?>">
 				<?php echo esc_html( $category->name ); ?>
 				<?php if ( $has_children ) : ?>
-					<span class="arrow dashicons dashicons-arrow-right-alt2"></span>
+					<?php \ReWooProducts\Helpers::the_icon( 'chevron_right', 'arrow' ); ?>
 				<?php endif; ?>
 			</a>
 			<?php
@@ -149,12 +152,35 @@ $rwpp_orderby_callback = function ( $orderby ) use ( &$rwpp_current_term_id ) {
 	<div class="rwpp-custom-dropdown">
 		<button type="button" class="rwpp-dropdown-toggle" id="rwpp_product_category">
 			<span class="rwpp-dropdown-text"><?php echo esc_html( $rwpp_selected_name ); ?></span>
-			<span class="rwpp-dropdown-arrow dashicons dashicons-arrow-down-alt2"></span>
+			<?php \ReWooProducts\Helpers::the_icon( 'keyboard_arrow_down', 'rwpp-dropdown-arrow' ); ?>
 		</button>
 		<div class="rwpp-dropdown-content">
 			<?php rwpp_render_category_menu( $rwpp_category_tree, $rwpp_selected ); ?>
 		</div>
 	</div>
+
+	<?php if ( absint( $rwpp_selected ) > 0 ) : ?>
+		<?php
+		// Stock-Aware Auto Push override for this category.
+		$rwpp_stock_push_setting = \ReWooProducts\StockPush::get_category_setting( absint( $rwpp_selected ) );
+		$rwpp_stock_push_options = [
+			'inherit' => \ReWooProducts\StockPush::global_on()
+				? __( 'Use global setting (on)', 'rearrange-woocommerce-products' )
+				: __( 'Use global setting (off)', 'rearrange-woocommerce-products' ),
+			'on'      => __( 'Show last', 'rearrange-woocommerce-products' ),
+			'off'     => __( 'Keep in place', 'rearrange-woocommerce-products' ),
+		];
+		?>
+		<div class="rwpp-stock-push-select">
+			<label for="rwpp-stock-push-category"><?php esc_html_e( 'Out-of-stock products', 'rearrange-woocommerce-products' ); ?></label>
+			<select id="rwpp-stock-push-category" data-category-id="<?php echo esc_attr( absint( $rwpp_selected ) ); ?>">
+				<?php foreach ( $rwpp_stock_push_options as $rwpp_stock_push_value => $rwpp_stock_push_label ) : ?>
+					<option value="<?php echo esc_attr( $rwpp_stock_push_value ); ?>" <?php selected( $rwpp_stock_push_setting, $rwpp_stock_push_value ); ?>><?php echo esc_html( $rwpp_stock_push_label ); ?></option>
+				<?php endforeach; ?>
+			</select>
+			<span class="rwpp-stock-push-error" role="status" hidden><?php esc_html_e( 'Couldn\'t save. Try again.', 'rearrange-woocommerce-products' ); ?></span>
+		</div>
+	<?php endif; ?>
 	<?php
 
 	if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification
@@ -200,6 +226,8 @@ $rwpp_orderby_callback = function ( $orderby ) use ( &$rwpp_current_term_id ) {
 					<span class="rwpp-selection-count">0</span>
 					<span class="rwpp-selection-text">products selected</span>
 				</span>
+
+				<?php require __DIR__ . '/view-switch.php'; ?>
 			</div>
 			<?php
 		endif;
@@ -210,6 +238,10 @@ $rwpp_orderby_callback = function ( $orderby ) use ( &$rwpp_current_term_id ) {
 <?php
 if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification
 	$rwpp_current_term_id = absint( wp_unslash( $_GET['term_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+
+	// Warn while a sort schedule is live for this category (or globally).
+	$rwpp_notice_category_id = (int) $rwpp_selected;
+	include __DIR__ . '/schedule-notice.php';
 
 	// Re-apply filters for the second query.
 	add_filter( 'posts_join', $rwpp_join_callback, 100, 1 );
@@ -224,8 +256,13 @@ if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignor
 	if ( $rwpp_products->have_posts() ) :
 		?>
 
+		<?php
+		$rwpp_stock_push_category_id = $rwpp_current_term_id;
+		require __DIR__ . '/stock-push-notice.php';
+		?>
+
 	<div class="rwpp-scrollable-wrapper">
-		<div id="rwpp-products-list" data-paged="1" data-max-pages="<?php echo esc_attr( $rwpp_products->max_num_pages ); ?>" data-term-id="<?php echo esc_attr( $rwpp_current_term_id ); ?>" data-total-products="<?php echo esc_attr( $rwpp_products->found_posts ); ?>">
+		<div id="rwpp-products-list" class="<?php echo esc_attr( trim( ( 'grid' === $rwpp_products_view ? 'is-grid ' : '' ) . \ReWooProducts\StockPush::list_classes( $rwpp_current_term_id ) ) ); ?>" data-paged="1" data-max-pages="<?php echo esc_attr( $rwpp_products->max_num_pages ); ?>" data-term-id="<?php echo esc_attr( $rwpp_current_term_id ); ?>" data-total-products="<?php echo esc_attr( $rwpp_products->found_posts ); ?>">
 			<?php
 			$rwpp_serial_no = 1;
 			while ( $rwpp_products->have_posts() ) :
@@ -250,10 +287,13 @@ if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignor
 	</div>
 
 	<div class="rwpp-footer">
+		<?php if ( ! $has_pro_license ) : ?>
+			<div id="rwpp-upsell-hint" aria-live="polite"></div>
+		<?php endif; ?>
 		<div class="rwpp-footer-actions">
 			<button id="rwpp-save-orders" class="button button-primary button-large"><?php esc_html_e( 'Save Changes', 'rearrange-woocommerce-products' ); ?></button>
 			<button id="rwpp-save-as-preset" class="button button-secondary button-large" data-category-id="<?php echo isset( $rwpp_current_term_id ) ? esc_attr( $rwpp_current_term_id ) : '0'; ?>" data-has-pro-license="<?php echo $has_pro_license ? '1' : '0'; ?>">
-				<span class="dashicons dashicons-heart"></span>
+				<?php \ReWooProducts\Helpers::the_icon( 'favorite-fill' ); ?>
 				<?php esc_html_e( 'Save as Preset', 'rearrange-woocommerce-products' ); ?>
 				<?php if ( ! $has_pro_license ) : ?>
 					<span class="rwpp-pro-badge">PRO</span>
@@ -264,13 +304,17 @@ if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignor
 		<p class="rwpp-important-note">
 			<?php esc_html_e( 'Use "single click" to select multiple products and drag them.', 'rearrange-woocommerce-products' ); ?>
 		</p>
+
+		<?php require __DIR__ . '/page-nav-buttons.php'; ?>
 	</div><!-- .rwpp-footer -->
 		<?php
 	else :
 		?>
-	<div class="rwpp-scrollable-wrapper">
-		<div class="rwpp-notice-warning">
-			<p><?php esc_html_e( 'No products found in this category.', 'rearrange-woocommerce-products' ); ?></p>
+	<div class="rwpp-tab-content rwpp-category-empty">
+		<div class="rwpp-products-empty-state">
+			<div class="rwpp-empty-icon"><?php \ReWooProducts\Helpers::the_icon( 'inventory_2' ); ?></div>
+			<h3><?php esc_html_e( 'No products in this category', 'rearrange-woocommerce-products' ); ?></h3>
+			<p><?php esc_html_e( 'This category has no published or private products yet. Add products to it in WooCommerce, or pick another category above.', 'rearrange-woocommerce-products' ); ?></p>
 		</div>
 	</div>
 		<?php
@@ -279,9 +323,11 @@ if ( isset( $_GET['term_id'] ) && ! empty( $_GET['term_id'] ) ) : // phpcs:ignor
 	wp_reset_postdata();
 else :
 	?>
-	<div class="rwpp-scrollable-wrapper">
-		<div class="rwpp-notice-info">
-			<p><?php esc_html_e( 'Please select a product category from the dropdown above to view and rearrange products.', 'rearrange-woocommerce-products' ); ?></p>
+	<div class="rwpp-tab-content rwpp-category-empty">
+		<div class="rwpp-products-empty-state">
+			<div class="rwpp-empty-icon"><?php \ReWooProducts\Helpers::the_icon( 'swap_vert' ); ?></div>
+			<h3><?php esc_html_e( 'Choose a category to sort', 'rearrange-woocommerce-products' ); ?></h3>
+			<p><?php esc_html_e( 'Pick a category from the dropdown above to see its products, then drag them into the order shoppers should see on that category page.', 'rearrange-woocommerce-products' ); ?></p>
 		</div>
 	</div>
 	<?php
@@ -310,6 +356,12 @@ endif;
 		</div>
 	</div>
 </div>
+
+<?php
+if ( ! $has_pro_license ) {
+	require __DIR__ . '/pro-preview-modal.php';
+}
+?>
 
 <!-- Save as Preset Modal -->
 <div class="rwpp-modal" id="rwpp-save-preset-modal" aria-hidden="true">

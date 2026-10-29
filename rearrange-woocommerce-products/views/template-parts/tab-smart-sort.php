@@ -85,7 +85,7 @@ function rwpp_ss_render_category_menu( $rwpp_categories, $rwpp_selected ) {
 			<a href="#" data-term-id="<?php echo esc_attr( $category->term_id ); ?>" data-term-name="<?php echo esc_attr( $category->name ); ?>">
 				<?php echo esc_html( $category->name ); ?>
 				<?php if ( $has_children ) : ?>
-					<span class="arrow dashicons dashicons-arrow-right-alt2"></span>
+					<?php \ReWooProducts\Helpers::the_icon( 'chevron_right', 'arrow' ); ?>
 				<?php endif; ?>
 			</a>
 			<?php
@@ -128,12 +128,12 @@ $rwpp_category_tree = rwpp_ss_build_category_tree( $rwpp_categories );
 			</div>
 
 			<!-- Category Selection -->
-			<div class="rwpp-form-field rwpp-category-selection rwpp-hidden">
+			<div id="rwpp-smart-sort-category-field" class="rwpp-form-field rwpp-hidden">
 				<label class="rwpp-form-label"><?php esc_html_e( 'Select Category:', 'rearrange-woocommerce-products' ); ?></label>
 				<div class="rwpp-custom-dropdown">
 					<button type="button" class="rwpp-dropdown-toggle" id="rwpp_smart_sort_category">
 						<span class="rwpp-dropdown-text"><?php esc_html_e( 'Select Product Category', 'rearrange-woocommerce-products' ); ?></span>
-						<span class="rwpp-dropdown-arrow dashicons dashicons-arrow-down-alt2"></span>
+						<?php \ReWooProducts\Helpers::the_icon( 'keyboard_arrow_down', 'rwpp-dropdown-arrow' ); ?>
 					</button>
 					<div class="rwpp-dropdown-content">
 						<?php rwpp_ss_render_category_menu( $rwpp_category_tree, 0 ); ?>

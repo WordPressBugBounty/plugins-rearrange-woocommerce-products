@@ -3,154 +3,139 @@
  * Upgrade Notice Template
  *
  * Displayed when users try to access pro features without a valid license.
+ * Leads with the feature of the current page, then the other Pro features.
  *
  * @package ReWooProducts
  */
+
+use ReWooProducts\Upsell;
+use ReWooProducts\UpsellRules;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-// Get the feature name based on current page.
-// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
-// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$feature_name = '';
-
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-switch ( $current_page ) {
-	case 'rwpp-smart-sort-page':
-		$feature_name = __( 'Smart Sort', 'rearrange-woocommerce-products' );
-		break;
-	case 'rwpp-sort-presets-page':
-		$feature_name = __( 'Presets', 'rearrange-woocommerce-products' );
-		break;
-	case 'rwpp-import-export-page':
-		$feature_name = __( 'Import / Export', 'rearrange-woocommerce-products' );
-		break;
-	default:
-		$feature_name = __( 'This Feature', 'rearrange-woocommerce-products' );
-}
-// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-
-// Get pricing URL from Freemius.
-// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-$pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : admin_url( 'admin.php?page=rwpp-page' );
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$rwpp_page    = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+$rwpp_feature = UpsellRules::feature_for_page( $rwpp_page );
+$rwpp_content = Upsell::feature_content( $rwpp_feature );
+$rwpp_others  = array_diff( UpsellRules::FEATURES, [ $rwpp_feature ] );
 ?>
 <div class="rwpp-tab-content rwpp-upgrade-notice-tab">
-	<div class="rwpp-upgrade-page">
+	<div class="rwpp-upgrade-page rwpp-promo">
 		<div class="rwpp-upgrade-content-wrapper">
-			<!-- Header Section -->
-		<div class="rwpp-upgrade-header">
-			<div class="rwpp-upgrade-icon-circle">
-				<span class="dashicons dashicons-lock"></span>
-			</div>
-			<h1 class="rwpp-upgrade-title"><?php esc_html_e( 'Unlock Premium Features', 'rearrange-woocommerce-products' ); ?></h1>
-			<p class="rwpp-upgrade-subtitle">
-				<?php esc_html_e( 'Watch how Presets, Smart Sort, and Import/Export work together to save time and boost sales.', 'rearrange-woocommerce-products' ); ?>
-			</p>
-			<p class="rwpp-upgrade-trust">
-				<a href="https://wordpress.org/plugins/rearrange-woocommerce-products/" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Trusted by 20,000+ active stores', 'rearrange-woocommerce-products' ); ?>
-				</a>
-			</p>
-		</div>
 
-		<!-- Video Section -->
-		<div class="rwpp-upgrade-video-container">
-			<div class="rwpp-demo-video">
-				<iframe width="560" height="315" src="https://www.youtube.com/embed/ZZS-jXK_GJE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-			</div>
-		</div>
+			<!-- Hero -->
+			<section class="rwpp-promo-hero">
+				<div class="rwpp-promo-hero__copy">
+					<p class="rwpp-promo-eyebrow">
+						<span class="rwpp-promo-eyebrow__icon"><?php \ReWooProducts\Helpers::the_icon( $rwpp_content['icon'] ); ?></span>
+						<?php echo esc_html( $rwpp_content['title'] ); ?>
+						<span class="rwpp-promo-pill">PRO</span>
+					</p>
+					<h1 class="rwpp-promo-title"><?php echo esc_html( $rwpp_content['headline'] ); ?></h1>
+					<p class="rwpp-promo-lede"><?php echo esc_html( $rwpp_content['description'] ); ?></p>
 
-		<!-- Pro Features Grid -->
-		<div class="rwpp-features-section">
-			<h2 class="rwpp-features-title"><?php esc_html_e( 'Pro Features Include:', 'rearrange-woocommerce-products' ); ?></h2>
+					<ol class="rwpp-promo-ranks">
+						<?php foreach ( array_values( $rwpp_content['benefits'] ) as $rwpp_i => $rwpp_benefit ) : ?>
+							<li style="--rwpp-rank: <?php echo (int) $rwpp_i; ?>">
+								<span class="rwpp-promo-ranks__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $rwpp_i + 1 ) ); ?></span>
+								<span class="rwpp-promo-ranks__text"><?php echo esc_html( $rwpp_benefit ); ?></span>
+								<span class="rwpp-promo-ranks__handle" aria-hidden="true"><?php \ReWooProducts\Helpers::the_icon( 'drag_indicator' ); ?></span>
+							</li>
+						<?php endforeach; ?>
+					</ol>
 
-			<div class="rwpp-features-grid">
-				<div class="rwpp-feature-card">
-					<div class="rwpp-feature-icon rwpp-icon-orange">
-						<span class="dashicons dashicons-sort"></span>
+					<div class="rwpp-promo-actions">
+						<?php if ( Upsell::trial_available() ) : ?>
+							<a href="<?php echo esc_url( Upsell::trial_url() ); ?>" class="rwpp-promo-btn rwpp-promo-btn--primary"><?php esc_html_e( 'Start free trial', 'rearrange-woocommerce-products' ); ?></a>
+							<a href="<?php echo esc_url( Upsell::upgrade_url() ); ?>" class="rwpp-promo-btn rwpp-promo-btn--ghost"><?php esc_html_e( 'See pricing', 'rearrange-woocommerce-products' ); ?></a>
+						<?php else : ?>
+							<a href="<?php echo esc_url( Upsell::upgrade_url() ); ?>" class="rwpp-promo-btn rwpp-promo-btn--primary"><?php esc_html_e( 'See pricing', 'rearrange-woocommerce-products' ); ?></a>
+						<?php endif; ?>
 					</div>
-					<h3><?php esc_html_e( 'Smart Sort', 'rearrange-woocommerce-products' ); ?></h3>
-					<p><?php esc_html_e( 'Automatically sort products by best-selling, ratings, stock status, price, or custom rules.', 'rearrange-woocommerce-products' ); ?></p>
+
+					<p class="rwpp-promo-note">
+						<?php if ( Upsell::trial_available() ) : ?>
+							<span><?php esc_html_e( '3-day free trial. Cancel any time.', 'rearrange-woocommerce-products' ); ?></span>
+						<?php endif; ?>
+						<a href="https://wordpress.org/plugins/rearrange-woocommerce-products/" target="_blank" rel="noopener noreferrer">
+							<?php esc_html_e( 'Trusted by 20,000+ active stores', 'rearrange-woocommerce-products' ); ?>
+						</a>
+					</p>
 				</div>
 
-				<div class="rwpp-feature-card">
-					<div class="rwpp-feature-icon rwpp-icon-purple">
-						<span class="dashicons dashicons-star-filled"></span>
+				<?php if ( $rwpp_content['image'] ) : ?>
+					<div class="rwpp-promo-hero__visual">
+						<div class="rwpp-promo-window">
+							<div class="rwpp-promo-window__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+							<img src="<?php echo esc_url( $rwpp_content['image'] ); ?>" alt="<?php echo esc_attr( sprintf( /* translators: %s: feature name */ __( '%s screen', 'rearrange-woocommerce-products' ), $rwpp_content['title'] ) ); ?>" loading="lazy" />
+						</div>
 					</div>
-					<h3><?php esc_html_e( 'Presets', 'rearrange-woocommerce-products' ); ?></h3>
-					<p><?php esc_html_e( 'Save your favorite product arrangements and apply them instantly across categories.', 'rearrange-woocommerce-products' ); ?></p>
+				<?php endif; ?>
+			</section>
+
+			<!-- Also in Pro -->
+			<section class="rwpp-promo-section rwpp-promo-more">
+				<div class="rwpp-promo-section__head">
+					<h2 class="rwpp-promo-section__title"><?php esc_html_e( 'Also in Pro', 'rearrange-woocommerce-products' ); ?></h2>
+					<p class="rwpp-promo-section__lede"><?php esc_html_e( 'One license unlocks every Pro feature.', 'rearrange-woocommerce-products' ); ?></p>
 				</div>
 
-				<div class="rwpp-feature-card">
-					<div class="rwpp-feature-icon rwpp-icon-blue">
-						<span class="dashicons dashicons-database-import"></span>
+				<div class="rwpp-promo-strip">
+					<?php
+					foreach ( $rwpp_others as $rwpp_other ) :
+						$rwpp_other_content = Upsell::feature_content( $rwpp_other );
+						?>
+						<a class="rwpp-promo-strip__item" href="<?php echo esc_url( admin_url( 'admin.php?page=' . $rwpp_other_content['page'] ) ); ?>">
+							<span class="rwpp-promo-strip__icon"><?php \ReWooProducts\Helpers::the_icon( $rwpp_other_content['icon'] ); ?></span>
+							<span class="rwpp-promo-strip__text">
+								<span class="rwpp-promo-strip__title"><?php echo esc_html( $rwpp_other_content['title'] ); ?></span>
+								<span class="rwpp-promo-strip__desc"><?php echo esc_html( $rwpp_other_content['headline'] ); ?></span>
+							</span>
+							<span class="rwpp-promo-strip__arrow" aria-hidden="true"><?php \ReWooProducts\Helpers::the_icon( 'chevron_right' ); ?></span>
+						</a>
+					<?php endforeach; ?>
+				</div>
+			</section>
+
+			<!-- Pricing -->
+			<section class="rwpp-promo-band">
+				<div class="rwpp-promo-band__copy">
+					<p class="rwpp-promo-eyebrow"><?php esc_html_e( 'Licenses', 'rearrange-woocommerce-products' ); ?></p>
+					<h2 class="rwpp-promo-section__title"><?php esc_html_e( 'Pick a license', 'rearrange-woocommerce-products' ); ?></h2>
+					<p class="rwpp-promo-band__lede"><?php esc_html_e( 'Every license includes all Pro features and priority support.', 'rearrange-woocommerce-products' ); ?></p>
+					<?php if ( is_multisite() ) : ?>
+						<p class="rwpp-promo-band__agency"><?php esc_html_e( 'Managing several stores? The Agency license covers them all.', 'rearrange-woocommerce-products' ); ?></p>
+					<?php endif; ?>
+					<div class="rwpp-promo-actions">
+						<a href="<?php echo esc_url( Upsell::upgrade_url() ); ?>" class="rwpp-promo-btn rwpp-promo-btn--primary"><?php esc_html_e( 'See pricing', 'rearrange-woocommerce-products' ); ?></a>
+						<?php if ( Upsell::trial_available() ) : ?>
+							<a href="<?php echo esc_url( Upsell::trial_url() ); ?>" class="rwpp-promo-btn rwpp-promo-btn--ghost"><?php esc_html_e( 'Start free trial', 'rearrange-woocommerce-products' ); ?></a>
+						<?php endif; ?>
 					</div>
-					<h3><?php esc_html_e( 'Import / Export', 'rearrange-woocommerce-products' ); ?></h3>
-					<p><?php esc_html_e( 'Backup your product order or transfer it seamlessly between sites.', 'rearrange-woocommerce-products' ); ?></p>
 				</div>
 
-				<div class="rwpp-feature-card">
-					<div class="rwpp-feature-icon rwpp-icon-green">
-						<span class="dashicons dashicons-sos"></span>
-					</div>
-					<h3><?php esc_html_e( 'Priority Support', 'rearrange-woocommerce-products' ); ?></h3>
-					<p><?php esc_html_e( 'Get fast, expert help whenever you need it with dedicated priority support.', 'rearrange-woocommerce-products' ); ?></p>
+				<ol class="rwpp-promo-tiers">
+					<?php foreach ( array_values( Upsell::license_tiers() ) as $rwpp_i => $rwpp_tier ) : ?>
+						<li class="rwpp-promo-tier<?php echo ! empty( $rwpp_tier['featured'] ) ? ' rwpp-promo-tier--featured' : ''; ?>">
+							<span class="rwpp-promo-ranks__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $rwpp_i + 1 ) ); ?></span>
+							<span class="rwpp-promo-tier__label"><?php echo esc_html( $rwpp_tier['label'] ?? '' ); ?></span>
+							<span class="rwpp-promo-tier__sites"><?php echo esc_html( $rwpp_tier['sites'] ?? '' ); ?></span>
+							<?php if ( ! empty( $rwpp_tier['featured'] ) ) : ?>
+								<span class="rwpp-promo-tier__ribbon"><?php esc_html_e( 'Best for agencies', 'rearrange-woocommerce-products' ); ?></span>
+							<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+			</section>
+
+			<!-- Testimonials -->
+			<section class="rwpp-promo-section rwpp-promo-voices">
+				<div class="rwpp-promo-section__head">
+					<h2 class="rwpp-promo-section__title"><?php esc_html_e( 'What store owners say', 'rearrange-woocommerce-products' ); ?></h2>
+					<p class="rwpp-promo-section__lede"><?php esc_html_e( 'Reviews from WordPress.org.', 'rearrange-woocommerce-products' ); ?></p>
 				</div>
-			</div>
-		</div>
-
-		<!-- Why Upgrade Section -->
-		<div class="rwpp-why-upgrade">
-			<div class="rwpp-why-upgrade-content">
-				<h2>
-					<span class="dashicons dashicons-arrow-up-alt"></span>
-					<?php esc_html_e( 'Why Upgrade to Pro?', 'rearrange-woocommerce-products' ); ?>
-				</h2>
-				<p class="rwpp-why-upgrade-subtitle">
-					<?php esc_html_e( 'Join thousands of stores that save 10+ hours every week managing their product catalog.', 'rearrange-woocommerce-products' ); ?>
-				</p>
-
-				<div class="rwpp-benefits-grid">
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'Save hours arranging products', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'Boost sales with smart ordering', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'One-click preset application', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'Backup & restore with ease', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'Priority email support', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-					<div class="rwpp-benefit-item">
-						<span class="dashicons dashicons-yes-alt"></span>
-						<span><?php esc_html_e( 'Regular feature updates', 'rearrange-woocommerce-products' ); ?></span>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		<!-- Pricing Section -->
-		<div class="rwpp-pricing-section">
-			<h2 class="rwpp-pricing-title"><?php esc_html_e( 'Ready to Upgrade?', 'rearrange-woocommerce-products' ); ?></h2>
-			<p class="rwpp-pricing-subtitle"><?php esc_html_e( 'Get instant access to all premium features', 'rearrange-woocommerce-products' ); ?></p>
-
-			<a href="<?php echo esc_url( $pricing_url ); ?>" class="rwpp-pricing-cta">
-				<?php esc_html_e( 'Upgrade Now', 'rearrange-woocommerce-products' ); ?>
-			</a>
-		</div>
 
 		<!-- Testimonial Section -->
 		<div class="rwpp-testimonial-carousel">
@@ -168,11 +153,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"Great plugin. Very happy with the new update with product images, which makes it much easier to rearrange. Had a small issue which was fixed within a day – great support!"', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -189,11 +174,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"Easy to use and WORKS!!!"', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -210,11 +195,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"OMG! What a time saver! This was a perfect solution for me. After agonizing over the thought of manually rearranging the products in my Woocommerce site, I literally installed the plugin in seconds, and rearranged my products in seconds. Results were instantaneous. Not exaggerating. Very grateful!"', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -231,11 +216,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"Before I found this I spent ages trying to re-order my products in various categories. This plugin is easy to use and does a good job."', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -252,11 +237,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"This plugin is very small, but very useful. It allows you to arrange your store products as you wish. The support from the author is simple outstanding! Fast and thoughfull! Thanks"', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -273,11 +258,11 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 								<?php esc_html_e( '"I tried so many attempts to arrange product orders on WooCommerce, none of them are working. After I found this plugin, and voila! It works like charms! Thanks dude, you saved my day!"', 'rearrange-woocommerce-products' ); ?>
 							</p>
 							<div class="rwpp-testimonial-rating">
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
-								<span class="dashicons dashicons-star-filled"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
+								<?php \ReWooProducts\Helpers::the_icon( 'star-fill' ); ?>
 							</div>
 						</div>
 					</div>
@@ -294,6 +279,7 @@ $pricing_url = function_exists( 'rwpp_fs' ) ? rwpp_fs()->get_upgrade_url() : adm
 				<button class="rwpp-carousel-dot" aria-label="<?php esc_attr_e( 'Go to testimonial 6', 'rearrange-woocommerce-products' ); ?>" data-slide="5"></button>
 			</div>
 		</div>
+			</section>
 		</div>
 	</div>
 </div>

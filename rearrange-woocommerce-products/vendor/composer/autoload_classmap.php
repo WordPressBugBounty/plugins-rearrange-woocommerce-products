@@ -11,5 +11,11 @@ return array(
     'ReWooProducts\\Helpers' => $baseDir . '/includes/Helpers.php',
     'ReWooProducts\\ImportExport' => $baseDir . '/includes/ImportExport__premium_only.php',
     'ReWooProducts\\Plugin' => $baseDir . '/includes/Plugin.php',
+    'ReWooProducts\\ScheduleRules' => $baseDir . '/includes/ScheduleRules__premium_only.php',
     'ReWooProducts\\SortPresets' => $baseDir . '/includes/SortPresets__premium_only.php',
+    'ReWooProducts\\SortSchedules' => $baseDir . '/includes/SortSchedules__premium_only.php',
+    'ReWooProducts\\StockPush' => $baseDir . '/includes/StockPush.php',
+    'ReWooProducts\\StockPushRules' => $baseDir . '/includes/StockPushRules.php',
+    'ReWooProducts\\Upsell' => $baseDir . '/includes/Upsell.php',
+    'ReWooProducts\\UpsellRules' => $baseDir . '/includes/UpsellRules.php',
 );

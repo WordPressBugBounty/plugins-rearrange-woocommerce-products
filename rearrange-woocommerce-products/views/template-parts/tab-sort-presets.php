@@ -10,6 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use ReWooProducts\SortPresets;
+use ReWooProducts\SortSchedules;
+
+// The schedules class is missing from the free build. No autoload: Composer's classmap still lists the stripped file.
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$schedules_available = class_exists( 'ReWooProducts\SortSchedules', false );
 
 // Check if user has pro license.
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
@@ -20,6 +25,10 @@ $has_pro_license = function_exists( 'rwpp_fs' ) && rwpp_fs()->can_use_premium_co
 $presets = SortPresets::get_all_presets( [ 'per_page' => -1 ] );
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $preset_count = count( $presets );
+
+// Pending schedules per preset, read once for every card.
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$schedule_summary = $schedules_available ? SortSchedules::get_preset_schedule_summary() : [];
 ?>
 
 <div class="rwpp-tab-content">
@@ -36,7 +45,7 @@ $preset_count = count( $presets );
 		<div class="rwpp-presets-toolbar">
 			<div class="rwpp-presets-actions">
 				<a href="<?php echo esc_url( admin_url( 'admin.php?page=rwpp-page' ) ); ?>" class="button button-primary">
-					<span class="dashicons dashicons-plus"></span>
+					<?php \ReWooProducts\Helpers::the_icon( 'add' ); ?>
 					<?php esc_html_e( 'Create New Preset', 'rearrange-woocommerce-products' ); ?>
 				</a>
 			</div>
@@ -124,6 +133,27 @@ $preset_count = count( $presets );
 									);
 									?>
 								</span>
+								<?php if ( $schedules_available ) : ?>
+									<?php
+									// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+									$schedule_window = isset( $schedule_summary[ (int) $preset->id ] ) ? $schedule_summary[ (int) $preset->id ]['next_window'] : null;
+									?>
+									<?php if ( $schedule_window ) : ?>
+										<span class="rwpp-preset-separator">•</span>
+										<span class="rwpp-preset-scheduled">
+											<?php
+											echo esc_html(
+												sprintf(
+													/* translators: 1: start date and time, 2: end date and time */
+													__( 'Scheduled: %1$s to %2$s', 'rearrange-woocommerce-products' ),
+													wp_date( 'M j, Y H:i', $schedule_window['start'] ),
+													wp_date( 'M j, Y H:i', $schedule_window['end'] )
+												)
+											);
+											?>
+										</span>
+									<?php endif; ?>
+								<?php endif; ?>
 							</div>
 
 							<div class="rwpp-preset-shortcode">
@@ -139,19 +169,25 @@ $preset_count = count( $presets );
 
 					<div class="rwpp-preset-actions-more">
 						<button type="button" class="button rwpp-preset-actions-toggle" aria-label="<?php esc_attr_e( 'More actions', 'rearrange-woocommerce-products' ); ?>" aria-expanded="false">
-							<span class="dashicons dashicons-ellipsis"></span>
+							<?php \ReWooProducts\Helpers::the_icon( 'more_horiz' ); ?>
 						</button>
 						<div class="rwpp-preset-actions-dropdown" style="display: none;">
 							<button type="button" class="rwpp-preset-action-item rwpp-edit-preset" data-preset-id="<?php echo esc_attr( $preset->id ); ?>">
-								<span class="dashicons dashicons-edit"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'edit' ); ?>
 								<?php esc_html_e( 'Edit', 'rearrange-woocommerce-products' ); ?>
 							</button>
 							<button type="button" class="rwpp-preset-action-item rwpp-duplicate-preset" data-preset-id="<?php echo esc_attr( $preset->id ); ?>">
-								<span class="dashicons dashicons-admin-page"></span>
+								<?php \ReWooProducts\Helpers::the_icon( 'content_copy' ); ?>
 								<?php esc_html_e( 'Duplicate', 'rearrange-woocommerce-products' ); ?>
 							</button>
-							<button type="button" class="rwpp-preset-action-item rwpp-delete-preset" data-preset-id="<?php echo esc_attr( $preset->id ); ?>">
-								<span class="dashicons dashicons-trash"></span>
+							<?php if ( $schedules_available ) : ?>
+								<a href="<?php echo esc_url( admin_url( 'admin.php?page=rwpp-schedules-page&new=1&preset_id=' . absint( $preset->id ) ) ); ?>" class="rwpp-preset-action-item rwpp-schedule-preset">
+									<?php \ReWooProducts\Helpers::the_icon( 'calendar_month' ); ?>
+									<?php esc_html_e( 'Schedule', 'rearrange-woocommerce-products' ); ?>
+								</a>
+							<?php endif; ?>
+							<button type="button" class="rwpp-preset-action-item rwpp-delete-preset" data-preset-id="<?php echo esc_attr( $preset->id ); ?>" data-schedule-count="<?php echo esc_attr( isset( $schedule_summary[ (int) $preset->id ] ) ? $schedule_summary[ (int) $preset->id ]['pending_count'] : 0 ); ?>">
+								<?php \ReWooProducts\Helpers::the_icon( 'delete' ); ?>
 								<?php esc_html_e( 'Delete', 'rearrange-woocommerce-products' ); ?>
 							</button>
 						</div>
@@ -163,7 +199,7 @@ $preset_count = count( $presets );
 
 			<!-- Empty state for search with no results -->
 			<div class="rwpp-preset-empty-state rwpp-search-empty-state" id="rwpp-search-empty-state" style="display: none;">
-				<div class="rwpp-empty-icon"><span class="dashicons dashicons-search"></span></div>
+				<div class="rwpp-empty-icon"><?php \ReWooProducts\Helpers::the_icon( 'search' ); ?></div>
 				<h3><?php esc_html_e( 'No Presets Found', 'rearrange-woocommerce-products' ); ?></h3>
 				<p><?php esc_html_e( 'No presets match your search criteria. Try a different search term.', 'rearrange-woocommerce-products' ); ?></p>
 			</div>
@@ -176,7 +212,7 @@ $preset_count = count( $presets );
 			</div>
 		<?php else : ?>
 			<div class="rwpp-preset-empty-state">
-				<div class="rwpp-empty-icon"><span class="dashicons dashicons-archive"></span></div>
+				<div class="rwpp-empty-icon"><?php \ReWooProducts\Helpers::the_icon( 'archive' ); ?></div>
 				<h3><?php esc_html_e( 'No Presets Yet', 'rearrange-woocommerce-products' ); ?></h3>
 				<p><?php esc_html_e( 'Create your first preset by going to "Sort Products" or "Sort by Categories" page, arrange your products, and click "Save as Preset".', 'rearrange-woocommerce-products' ); ?></p>
 			</div>

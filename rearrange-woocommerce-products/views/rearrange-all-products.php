@@ -36,6 +36,9 @@ if ( $is_pro_page && ! $has_pro_license ) {
 } elseif ( 'rwpp-sortby-categories-page' === $current_page ) {
 	// Show requested page.
 	include 'template-parts/tab-category-products.php';
+} elseif ( 'rwpp-schedules-page' === $current_page ) {
+	// Not a pro page on purpose: the tab handles the no-license case itself, so Delete stays reachable.
+	include 'template-parts/tab-schedules.php';
 } elseif ( 'rwpp-smart-sort-page' === $current_page ) {
 	include 'template-parts/tab-smart-sort.php';
 } elseif ( 'rwpp-sort-presets-page' === $current_page ) {

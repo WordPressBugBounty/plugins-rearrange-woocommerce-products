@@ -3,7 +3,7 @@
  * Plugin Name: Rearrange Products for WooCommerce
  * Plugin URI: https://wordpress.org/plugins/rearrange-woocommerce-products/
  * Description: A WordPress plugin to rearrange Products for WooCommerce listed on the Shop page with drag-and-drop functionality.
- * Version: 6.0.5
+ * Version: 6.1.0
  * Requires at least: 6.6
  * Requires PHP: 7.4.0
  * Author: Aslam Doctor
@@ -82,6 +82,14 @@ if ( function_exists( 'rwpp_fs' ) ) {
 			require_once RWPP_LOCATION . '/includes/SortPresets__premium_only.php';
 		}
 
+		if ( file_exists( RWPP_LOCATION . '/includes/ScheduleRules__premium_only.php' ) ) {
+			require_once RWPP_LOCATION . '/includes/ScheduleRules__premium_only.php';
+		}
+
+		if ( file_exists( RWPP_LOCATION . '/includes/SortSchedules__premium_only.php' ) ) {
+			require_once RWPP_LOCATION . '/includes/SortSchedules__premium_only.php';
+		}
+
 		if ( file_exists( RWPP_LOCATION . '/includes/ImportExport__premium_only.php' ) ) {
 			require_once RWPP_LOCATION . '/includes/ImportExport__premium_only.php';
 		}
@@ -125,8 +133,11 @@ if ( function_exists( 'rwpp_fs' ) ) {
 			// Create or update presets table.
 			\ReWooProducts\Database::create_presets_table();
 
+			// Create or update schedules table.
+			\ReWooProducts\Database::create_schedules_table();
+
 			// Update database version.
-			update_option( 'rwpp_db_version', '6.0.0' );
+			update_option( 'rwpp_db_version', '6.1.0' );
 		}
 	);
 
@@ -138,11 +149,14 @@ if ( function_exists( 'rwpp_fs' ) ) {
 		'plugins_loaded',
 		function () {
 			$current_db_version  = get_option( 'rwpp_db_version', '0' );
-			$required_db_version = '6.0.0';
+			$required_db_version = '6.1.0';
 
 			if ( version_compare( $current_db_version, $required_db_version, '<' ) ) {
 				// Create or update presets table.
 				\ReWooProducts\Database::create_presets_table();
+
+				// Create or update schedules table.
+				\ReWooProducts\Database::create_schedules_table();
 
 				// Update database version.
 				update_option( 'rwpp_db_version', $required_db_version );

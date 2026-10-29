@@ -64,7 +64,7 @@ function rwpp_ie_render_category_menu( $rwpp_categories ) {
 			<a href="#" data-term-id="<?php echo esc_attr( $category->term_id ); ?>" data-term-name="<?php echo esc_attr( $category->name ); ?>">
 				<?php echo esc_html( $category->name ); ?>
 				<?php if ( $has_children ) : ?>
-					<span class="arrow dashicons dashicons-arrow-right-alt2"></span>
+					<?php \ReWooProducts\Helpers::the_icon( 'chevron_right', 'arrow' ); ?>
 				<?php endif; ?>
 			</a>
 			<?php
@@ -144,7 +144,7 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 				<div class="rwpp-custom-dropdown">
 					<button type="button" class="rwpp-dropdown-toggle" id="rwpp-export-category-dropdown">
 						<span class="rwpp-dropdown-text"><?php esc_html_e( 'Select Product Category', 'rearrange-woocommerce-products' ); ?></span>
-						<span class="rwpp-dropdown-arrow dashicons dashicons-arrow-down-alt2"></span>
+						<?php \ReWooProducts\Helpers::the_icon( 'keyboard_arrow_down', 'rwpp-dropdown-arrow' ); ?>
 					</button>
 					<div class="rwpp-dropdown-content">
 						<?php rwpp_ie_render_category_menu( $rwpp_category_tree ); ?>
@@ -189,7 +189,7 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 
 			<!-- Single Export Button -->
 			<button id="rwpp-export-button" class="button button-primary" <?php echo ! $has_global_products ? 'disabled' : ''; ?>>
-				<span class="dashicons dashicons-download"></span>
+				<?php \ReWooProducts\Helpers::the_icon( 'download' ); ?>
 				<?php esc_html_e( 'Export', 'rearrange-woocommerce-products' ); ?>
 			</button>
 		</div>
@@ -203,7 +203,7 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 				<div class="rwpp-import-container">
 					<!-- Drop Zone -->
 					<div id="rwpp-import-drop-zone" class="rwpp-import-drop-zone">
-						<span class="dashicons dashicons-upload"></span>
+						<?php \ReWooProducts\Helpers::the_icon( 'upload' ); ?>
 						<p><?php esc_html_e( 'Drag and drop your JSON file here', 'rearrange-woocommerce-products' ); ?></p>
 						<p class="rwpp-text-small"><?php esc_html_e( 'or', 'rearrange-woocommerce-products' ); ?></p>
 						<button type="button" class="button" id="rwpp-browse-files-btn">
@@ -220,7 +220,7 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 							<strong><?php esc_html_e( 'Size:', 'rearrange-woocommerce-products' ); ?></strong> <span id="rwpp-import-file-size"></span>
 						</p>
 						<button id="rwpp-import-button" class="button button-primary" disabled>
-							<span class="dashicons dashicons-upload"></span>
+							<?php \ReWooProducts\Helpers::the_icon( 'upload' ); ?>
 							<?php esc_html_e( 'Import File', 'rearrange-woocommerce-products' ); ?>
 						</button>
 					</div>
