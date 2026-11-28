@@ -80,26 +80,36 @@ function rwpp_ie_render_category_menu( $rwpp_categories ) {
 
 $rwpp_category_tree = rwpp_ie_build_category_tree( $rwpp_categories );
 
-// Check if global products exist for export.
+// Check if global and category products exist for export.
 global $wpdb;
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $table_name = $wpdb->prefix . 'rwpp_product_order';
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 $has_global_products = false;
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+$has_category_products = false;
 
-// Check if table exists and has global products.
+// Check if table exists and has global or category products.
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === $table_name ) {
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
-	$product_count = $wpdb->get_var(
+	$product_count          = $wpdb->get_var(
 		$wpdb->prepare(
 			"SELECT COUNT(*) FROM {$table_name} WHERE category_id = %d",
+			0
+		)
+	);
+	$category_product_count = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(*) FROM {$table_name} WHERE category_id > %d",
 			0
 		)
 	);
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 	$has_global_products = $product_count > 0;
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+	$has_category_products = $category_product_count > 0;
 }
 ?>
 
@@ -127,6 +137,7 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 				<select id="rwpp-export-type-select" class="rwpp-select">
 					<option value="global"><?php esc_html_e( 'Global Sort Order', 'rearrange-woocommerce-products' ); ?></option>
 					<option value="category"><?php esc_html_e( 'Category Sort Order', 'rearrange-woocommerce-products' ); ?></option>
+					<option value="all_categories"><?php esc_html_e( 'All Categories Sort Order', 'rearrange-woocommerce-products' ); ?></option>
 					<option value="preset"><?php esc_html_e( 'Preset', 'rearrange-woocommerce-products' ); ?></option>
 				</select>
 			</div>
@@ -187,8 +198,17 @@ if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) === 
 				</div>
 			<?php endif; ?>
 
+			<!-- Warning for no category products -->
+			<?php if ( ! $has_category_products ) : ?>
+				<div class="rwpp-form-group" id="rwpp-export-all-categories-warning" style="display: none;">
+					<p class="description" style="color: #999;">
+						<?php esc_html_e( 'No category sort orders available to export. Arrange products in a category first.', 'rearrange-woocommerce-products' ); ?>
+					</p>
+				</div>
+			<?php endif; ?>
+
 			<!-- Single Export Button -->
-			<button id="rwpp-export-button" class="button button-primary" <?php echo ! $has_global_products ? 'disabled' : ''; ?>>
+			<button id="rwpp-export-button" class="button button-primary" data-no-global-products="<?php echo ! $has_global_products ? '1' : '0'; ?>" data-no-category-products="<?php echo ! $has_category_products ? '1' : '0'; ?>" <?php echo ! $has_global_products ? 'disabled' : ''; ?>>
 				<?php \ReWooProducts\Helpers::the_icon( 'download' ); ?>
 				<?php esc_html_e( 'Export', 'rearrange-woocommerce-products' ); ?>
 			</button>

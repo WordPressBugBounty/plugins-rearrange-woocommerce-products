@@ -3,11 +3,11 @@ Contributors: aslamdoctor
 Donate link: https://github.com/sponsors/aslamdoctor
 Tags: woocommerce, product, reorder, rearrange, sort
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.1.5
 Requires PHP: 7.4.0
 License: GPL-3.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
-Stable tag: 6.1.0
+Stable tag: 6.2.0
 
 Boost WooCommerce sales with the Rearrange Products for WooCommerce plugin. Easily reorder products with a simple drag-and-drop tool!
 
@@ -237,6 +237,10 @@ Go to <strong>Admin → Rearrange Products → Troubleshooting</strong> and open
 9. Scheduled Sorting: run a preset between a start and an end date (Pro)
 
 == ChangeLog ==
+
+= Version 6.2.0 =
+* New: Added "All Categories Sort Order" option to Import / Export to export and import all category sort orders in a single JSON file
+* Updated: Tested with WordPress 7.1.5 and WooCommerce 11.3.1
 
 = Version 6.1.0 =
 
